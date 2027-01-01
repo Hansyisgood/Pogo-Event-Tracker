@@ -10,11 +10,14 @@ const TZ_OFFSETS = {
 };
 
 const SPRITE_DEX = {
-  pikachu: 25, squirtle: 7, charmander: 4, bulbasaur: 1, eevee: 133, snorlax: 143,
-  mewtwo: 150, lugia: 249, treecko: 252, torchic: 255, mudkip: 258, shroomish: 285,
-  plusle: 311, minun: 312, rayquaza: 384, dialga: 483, palkia: 484, froslass: 478,
-  roggenrola: 524, tornadus: 641, thundurus: 642, landorus: 645, falinks: 870,
-  inteleon: 818, charcadet: 935, machop: 66, slowpoke: 79, meltan: 808
+  pikachu: 25, "new year": 25, squirtle: 7, charmander: 4, bulbasaur: 1,
+  gengar: 94, lapras: 131, eevee: 133, snorlax: 143, mewtwo: 150,
+  hoothoot: 163, lugia: 249, treecko: 252, torchic: 255, mudkip: 258,
+  wurmple: 265, shroomish: 285, plusle: 311, minun: 312, kyogre: 382,
+  groudon: 383, rayquaza: 384, lucario: 448, froslass: 478, dialga: 483,
+  palkia: 484, roggenrola: 524, tornadus: 641, thundurus: 642, landorus: 645,
+  meltan: 808, inteleon: 818, falinks: 870, zacian: 888, charcadet: 935,
+  "great league": 184, "ultra league": 488, "master league": 483, "go battle": 68
 };
 
 const SPRITE_BASE = atob("aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL1Bva2VBUEkvc3ByaXRlcy9tYXN0ZXIvc3ByaXRlcy9wb2tlbW9uLw==");
@@ -50,7 +53,6 @@ function prefillModal(evId) {
   $("ev-locs").value = "";
   $("event-modal").classList.remove("hidden");
 }
-
 function parseEventDate(iso, eventTz) {
   if (eventTz === "LOCAL") {
     const clean = iso.replace("Z", "");
@@ -187,4 +189,3 @@ async function init() {
 [tzSelect, statusSelect, hideLong].forEach((el) => el.addEventListener("change", () => { renderEvents(); updateClock(); }));
 searchInput.addEventListener("input", renderEvents);
 init();
-

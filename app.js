@@ -1,31 +1,25 @@
 let allEvents = [];
 const $ = (id) => document.getElementById(id);
-const tzSelect = $("tz-select"), filterSelect = $("filter-select"), searchInput = $("search-input");
-const eventsGrid = $("events-grid"), eventCount = $("event-count"), clockDisplay = $("clock-display");
+const tzSelect = $("tz-select"), catSelect = $("cat-select"), statusSelect = $("status-select"), hideLong = $("hide-long"), searchInput = $("search-input");
 
 const TZ_OFFSETS = {
   "Asia/Jakarta": "+07:00", "Asia/Makassar": "+08:00", "Asia/Hong_Kong": "+08:00",
   "Asia/Taipei": "+08:00", "Asia/Singapore": "+08:00", "Asia/Tokyo": "+09:00",
-  "Asia/Seoul": "+09:00", "America/New_York": "-05:00", "America/Los_Angeles": "-08:00",
+  "Asia/Seoul": "+09:00", "America/New_York": "-05:00", "America/Los_Angeles": "-08:00"
 };
 
 function copyText(text, btn, label) {
   const ta = Object.assign(document.createElement("textarea"), { value: text, style: "position:fixed;opacity:0" });
-  document.body.appendChild(ta);
-  ta.select();
-  document.execCommand("copy");
-  document.body.removeChild(ta);
-  btn.textContent = "Copied!";
-  btn.classList.add("bg-emerald-600", "text-white");
-  setTimeout(() => { btn.textContent = label; btn.classList.remove("bg-emerald-600", "text-white"); }, 1400);
+  document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+  btn.textContent = "Copied!"; btn.classList.add("btn-primary");
+  setTimeout(() => { btn.textContent = label; btn.classList.remove("btn-primary"); }, 1400);
 }
-
-function copyCoords(coords, btn) { copyText(coords, btn, "Copy Coords"); }
+function copyCoords(c, btn) { copyText(c, btn, "Copy Coords"); }
 
 function formatTz(iso, tz) {
   const d = new Date(iso);
   if (isNaN(d)) return iso;
-  if (tz === "LOCAL") return iso.replace("T", " ").replace("Z", "") + " (Local)";
+  if (tz === "LOCAL") return iso.replace("T", " ").replace("Z", "").slice(0, 16) + " Local";
   try {
     return new Intl.DateTimeFormat("en-GB", { timeZone: tz, month: "short", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false, timeZoneName: "short" }).format(d);
   } catch { return iso; }
@@ -38,59 +32,78 @@ function fmtDur(ms) {
 
 function getStatus(sIso, eIso) {
   const now = Date.now(), s = new Date(sIso).getTime(), e = new Date(eIso).getTime();
-  if (now < s) return { state: "upcoming", label: "Starts in " + fmtDur(s - now), badge: "bg-amber-500/20 text-amber-300 border-amber-500/40" };
-  if (now <= e) return { state: "active", label: "Ends in " + fmtDur(e - now), badge: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40" };
-  return { state: "ended", label: "Ended", badge: "bg-slate-700/40 text-slate-400 border-slate-600/40" };
+  if (now < s) return { state: "upcoming", label: "Starts in " + fmtDur(s - now), cls: "b-upcoming", durDays: (e - s) / 86400000, sortKey: s };
+  if (now <= e) return { state: "active", label: "Ends in " + fmtDur(e - now), cls: "b-active", durDays: (e - s) / 86400000, sortKey: e };
+  return { state: "ended", label: "Ended", cls: "", durDays: 0, sortKey: 0 };
+}
+
+function matchesCategory(ev, cat) {
+  if (cat === "all") return true;
+  const hasCoords = ev.locations && ev.locations.length > 0;
+  if (cat === "coords") return hasCoords || (ev.id && ev.id.startsWith("manual-"));
+  const text = (ev.title + " " + ev.category).toLowerCase();
+  if (cat === "community-day") return text.includes("community day");
+  if (cat === "spotlight") return text.includes("spotlight");
+  if (cat === "raid") return /raid|max battle|dynamax|gigantamax/.test(text);
+  if (cat === "hatch-research") return /hatch|research|timed/.test(text);
+  if (cat === "gbl") return /battle league|gbl|cup/.test(text);
+  return true;
 }
 
 function renderEvents() {
-  const tz = tzSelect.value, filter = filterSelect.value, q = searchInput.value.trim().toLowerCase();
-  const list = allEvents.filter((ev) => {
-    const st = getStatus(ev.start_utc, ev.end_utc);
-    if (st.state === "ended") return false;
-    if (filter === "coords" && !(ev.locations && ev.locations.length)) return false;
-    if (filter === "active" && st.state !== "active") return false;
-    if (filter === "upcoming" && st.state !== "upcoming") return false;
-    if (q) {
-      const locs = (ev.locations || []).map((l) => l.name + " " + l.coords).join(" ");
-      if (!(ev.title + " " + ev.region + " " + ev.category + " " + ev.description + " " + locs).toLowerCase().includes(q)) return false;
-    }
-    return true;
-  });
+  const tz = tzSelect.value, cat = catSelect.value, stFilter = statusSelect.value, q = searchInput.value.trim().toLowerCase();
+  const list = allEvents
+    .map((ev) => ({ ev, st: getStatus(ev.start_utc, ev.end_utc) }))
+    .filter(({ ev, st }) => {
+      if (st.state === "ended") return false;
+      if (hideLong.checked && st.durDays > 14 && !(ev.locations && ev.locations.length)) return false;
+      if (stFilter !== "all" && st.state !== stFilter) return false;
+      if (!matchesCategory(ev, cat)) return false;
+      if (q) {
+        const locs = (ev.locations || []).map((l) => l.name + " " + l.coords).join(" ");
+        if (!(ev.title + " " + ev.region + " " + ev.category + " " + ev.description + " " + locs).toLowerCase().includes(q)) return false;
+      }
+      return true;
+    })
+    .sort((a, b) => {
+      const aPin = a.ev.locations && a.ev.locations.length ? 0 : 1;
+      const bPin = b.ev.locations && b.ev.locations.length ? 0 : 1;
+      if (aPin !== bPin) return aPin - bPin;
+      if (a.st.state !== b.st.state) return a.st.state === "active" ? -1 : 1;
+      return a.st.sortKey - b.st.sortKey;
+    });
 
-  eventCount.textContent = "Showing " + list.length + " active or upcoming events";
+  $("event-count").textContent = "Showing " + list.length + " events (sorted by Local Coords & Soonest)";
   if (!list.length) {
-    eventsGrid.innerHTML = '<div class="col-span-full text-center py-12 text-slate-400 bg-slate-900/50 rounded-xl border border-slate-800">No matching active or upcoming events found.</div>';
+    $("events-grid").innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:2rem;color:#94a3b8;background:#0f172a;border-radius:0.75rem;border:1px solid #1e293b;">No matching events. Try unchecking "Hide 14d+ Seasons" or switching filters.</div>';
     return;
   }
 
-  eventsGrid.innerHTML = list.map((ev) => {
-    const st = getStatus(ev.start_utc, ev.end_utc);
-    const locsHtml = ev.locations && ev.locations.length ? '<div class="mt-3 pt-3 border-t border-slate-800 space-y-1.5"><div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Coordinates (' + ev.locations.length + ')</div>' +
-      ev.locations.map((l) => '<div class="flex items-center justify-between gap-2 bg-slate-950/70 px-2.5 py-1.5 rounded-lg border border-slate-800/80 text-xs"><div class="truncate"><span class="text-slate-200 font-medium">' + l.name + '</span><span class="text-slate-400 font-mono ml-1.5">' + l.coords + '</span></div><button onclick="copyCoords(\'' + l.coords + '\', this)" class="shrink-0 bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 px-2 py-1 rounded text-[11px] font-medium transition">Copy Coords</button></div>').join("") + '</div>' : "";
-    const linkHtml = ev.link ? '<a href="' + ev.link + '" target="_blank" rel="noopener" class="text-xs text-emerald-400 hover:underline">Source Details &rarr;</a>' : "";
+  $("events-grid").innerHTML = list.map(({ ev, st }) => {
+    const hasCoords = ev.locations && ev.locations.length > 0;
+    const locsHtml = hasCoords ? '<div class="coords-box"><div class="coords-title">Coordinates (' + ev.locations.length + ')</div>' +
+      ev.locations.map((l) => '<div class="coord-row"><div class="coord-info"><strong>' + l.name + '</strong> <span class="mono" style="color:#94a3b8">' + l.coords + '</span></div><button onclick="copyCoords(\'' + l.coords + '\', this)">Copy Coords</button></div>').join("") + '</div>' : "";
+    const linkHtml = ev.link ? '<a href="' + ev.link + '" target="_blank" rel="noopener">Details &rarr;</a>' : "";
 
-    return '<article class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col justify-between shadow-sm"><div>' +
-      '<div class="flex items-start justify-between gap-2 mb-2"><span class="text-[11px] px-2 py-0.5 rounded-full border ' + st.badge + ' font-medium">' + st.label + '</span><span class="text-[11px] text-slate-400">' + (ev.region || "Global") + ' &bull; ' + (ev.source || "Community") + '</span></div>' +
-      '<h2 class="text-base font-semibold text-slate-100 leading-snug">' + ev.title + '</h2><p class="text-xs text-slate-400 mt-1">' + (ev.description || "") + '</p>' +
-      '<div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">' +
-      '<div class="bg-slate-950/60 p-2 rounded-lg border border-slate-800/80"><div class="text-[10px] uppercase text-slate-500">Venue Local (' + ev.local_timezone + ')</div><div class="text-slate-200 font-mono mt-0.5">' + formatTz(ev.start_utc, ev.local_timezone || "UTC") + '</div><div class="text-slate-400 font-mono">to ' + formatTz(ev.end_utc, ev.local_timezone || "UTC") + '</div></div>' +
-      '<div class="bg-emerald-950/20 p-2 rounded-lg border border-emerald-900/40"><div class="text-[10px] uppercase text-emerald-400">Your Selected Time</div><div class="text-emerald-200 font-mono mt-0.5">' + formatTz(ev.start_utc, tz) + '</div><div class="text-emerald-300/80 font-mono">to ' + formatTz(ev.end_utc, tz) + '</div></div>' +
-      '</div>' + locsHtml + '</div><div class="mt-3 pt-2 flex items-center justify-between text-[11px] text-slate-500"><span>' + (ev.category || "Event") + '</span>' + linkHtml + '</div></article>';
+    return '<article class="' + (hasCoords ? "has-coords" : "") + '"><div>' +
+      '<div class="card-top"><span class="badge ' + st.cls + '">' + st.label + '</span><span class="meta">' + (ev.region || "Global") + ' &bull; ' + (ev.source || "Community") + '</span></div>' +
+      '<h2>' + ev.title + '</h2><div class="desc">' + (ev.description || "") + '</div>' +
+      '<div class="time-grid"><div class="time-box"><div class="t-lbl">Venue (' + ev.local_timezone + ')</div><div class="mono">' + formatTz(ev.start_utc, ev.local_timezone || "UTC") + '</div><div class="mono" style="color:#94a3b8">to ' + formatTz(ev.end_utc, ev.local_timezone || "UTC") + '</div></div>' +
+      '<div class="time-box user-tz"><div class="t-lbl">Your Selected Time</div><div class="mono">' + formatTz(ev.start_utc, tz) + '</div><div class="mono" style="color:#6ee7b7">to ' + formatTz(ev.end_utc, tz) + '</div></div></div>' +
+      locsHtml + '</div><div class="card-foot"><span>' + (ev.category || "Event") + '</span>' + linkHtml + '</div></article>';
   }).join("");
 }
 
 function updateClock() {
-  clockDisplay.textContent = "Selected Time: " + new Intl.DateTimeFormat("en-GB", { timeZone: tzSelect.value, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false, timeZoneName: "short" }).format(new Date());
+  $("clock-display").textContent = "Selected: " + new Intl.DateTimeFormat("en-GB", { timeZone: tzSelect.value, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false, timeZoneName: "short" }).format(new Date());
 }
 
-[$("open-modal-btn"), $("open-modal-btn-desktop")].forEach((b) => b && b.addEventListener("click", () => $("event-modal").classList.remove("hidden")));
+$("open-modal-btn").addEventListener("click", () => $("event-modal").classList.remove("hidden"));
 $("close-modal-btn").addEventListener("click", () => $("event-modal").classList.add("hidden"));
 
 $("json-gen-form").addEventListener("submit", (e) => {
   e.preventDefault();
-  const title = $("ev-title").value.trim(), region = $("ev-region").value.trim(), tz = $("ev-tz").value;
-  const off = TZ_OFFSETS[tz] || "+00:00";
+  const title = $("ev-title").value.trim(), region = $("ev-region").value.trim(), tz = $("ev-tz").value, off = TZ_OFFSETS[tz] || "+00:00";
   const locations = $("ev-locs").value.trim() ? $("ev-locs").value.trim().split("\n").map((l) => { const p = l.split("|").map((s) => s.trim()); return { name: p[0] || "Spot", coords: p[1] || "" }; }) : [];
   const obj = {
     id: "manual-" + title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 28) + "-" + Date.now().toString().slice(-4),
@@ -109,12 +122,11 @@ $("copy-json-btn").addEventListener("click", () => copyText($("json-output").tex
 
 async function init() {
   try { allEvents = await (await fetch("data/events.json?t=" + Date.now())).json(); }
-  catch (err) { eventCount.textContent = "Failed to load data/events.json"; console.error(err); }
+  catch (err) { $("event-count").textContent = "Failed to load data/events.json"; }
   renderEvents(); updateClock();
   setInterval(() => { renderEvents(); updateClock(); }, 30000);
 }
 
-tzSelect.addEventListener("change", () => { renderEvents(); updateClock(); });
-filterSelect.addEventListener("change", renderEvents);
+[tzSelect, catSelect, statusSelect, hideLong].forEach((el) => el.addEventListener("change", () => { renderEvents(); updateClock(); }));
 searchInput.addEventListener("input", renderEvents);
 init();

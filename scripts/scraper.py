@@ -159,19 +159,21 @@ def parse_leekduck_events():
 def parse_pogo_official_news():
     leads = []
     now_utc = datetime.now(timezone.utc)
+    seen_slugs = set()
 
     for region_name, tz_name, lang_code, url in POGO_NEWS_FEEDS:
         try:
             html = fetch_text(url, lang_code)
             links = re.findall(r'href="(/(?:[a-z]{2}(?:-[A-Za-z]+)?/)?news/[^"?]+)', html)
-            seen_paths = set()
             for path in links:
-                if path in seen_paths or len(leads) >= 35:
-                    continue
-                seen_paths.add(path)
+                if len(leads) >= 35:
+                    break
                 slug = path.rstrip("/").split("/")[-1]
-                title_guess = slug.replace("-", " ").title()
+                norm_slug = slug.lower()
+                if norm_slug in seen_slugs:
+                    continue
 
+                title_guess = slug.replace("-", " ").title()
                 full_url = f"{BASE_POGO}{path}?hl={lang_code}"
                 try:
                     article_html = fetch_text(full_url, lang_code)
@@ -190,6 +192,7 @@ def parse_pogo_official_news():
                     start_dt = now_utc
                     end_dt = datetime.fromtimestamp(now_utc.timestamp() + 7 * 86400, tz=timezone.utc)
 
+                seen_slugs.add(norm_slug)
                 country_match = COUNTRY_HINTS.search(f"{title_guess} {clean_text[:2500]}")
                 geo_hint = country_match.group(1) if country_match else ("" if region_name == "Global" else region_name)
 
@@ -200,8 +203,8 @@ def parse_pogo_official_news():
                         locations.append({"name": v, "coords": coords})
 
                 leads.append({
-                    "id": f"pogo-{lang_code.lower()}-{slug[:36]}",
-                    "title": f"[{region_name} News] {title_guess}",
+                    "id": f"pogo-{norm_slug[:40]}",
+                    "title": f"[{geo_hint or region_name}] {title_guess}",
                     "category": "Official Regional News" if region_name != "Global" else "Official Local / Live Event",
                     "region": geo_hint or region_name,
                     "description": f"Official Pokémon GO Live ({geo_hint or region_name}) post. Click Details to verify exact hours.",
@@ -226,7 +229,8 @@ def main():
 
     retained_regional = []
     for ev in existing:
-        if ev.get("id", "").startswith("pogo-"):
+        eid = ev.get("id", "")
+        if eid.startswith("pogo-") and len(eid.split("-")) > 2 and eid.split("-")[1] not in ("gl", "ja", "ko", "id", "ta", "en", "es", "pt", "de", "fr", "it"):
             try:
                 end_dt = datetime.fromisoformat(ev["end_utc"].replace("Z", "+00:00"))
                 if end_dt > now_utc:

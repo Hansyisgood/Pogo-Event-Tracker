@@ -126,6 +126,53 @@
     "locations": []
   },
   {
+    "id": "pogo-gl-pokemon-go-summer-splash-2026",
+    "title": "[Global News] Pokemon Go Summer Splash 2026",
+    "category": "Official Local / Live Event",
+    "region": "Global",
+    "description": "Official Pokémon GO Live (Global) post. Click Details to verify exact hours.",
+    "start_utc": "2026-12-04T00:00:00Z",
+    "end_utc": "2027-01-31T23:59:00Z",
+    "local_timezone": "UTC",
+    "is_regional": true,
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/news/pokemon-go-summer-splash-2026",
+    "locations": []
+  },
+  {
+    "id": "pogo-gl-pikachus-indonesia-journey-2026",
+    "title": "[Global News] Pikachus Indonesia Journey 2026",
+    "category": "Official Local / Live Event",
+    "region": "Indonesia",
+    "description": "Official Pokémon GO Live (Indonesia) post. Click Details to verify exact hours.",
+    "start_utc": "2026-11-30T00:00:00Z",
+    "end_utc": "2027-01-03T23:59:00Z",
+    "local_timezone": "UTC",
+    "is_regional": true,
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/news/pikachus-indonesia-journey-2026",
+    "locations": [
+      {
+        "name": "Central Park Mall",
+        "coords": "-6.1773, 106.7915"
+      }
+    ]
+  },
+  {
+    "id": "pogo-gl-go-pass-december-2026",
+    "title": "[Global News] Go Pass December 2026",
+    "category": "Official Local / Live Event",
+    "region": "Indonesia",
+    "description": "Official Pokémon GO Live (Indonesia) post. Click Details to verify exact hours.",
+    "start_utc": "2026-11-17T00:00:00Z",
+    "end_utc": "2027-01-12T23:59:00Z",
+    "local_timezone": "UTC",
+    "is_regional": true,
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/news/go-pass-december-2026",
+    "locations": []
+  },
+  {
     "id": "pogo-gl-go-battle-league-daydream-destinatio",
     "title": "[Global News] Go Battle League Daydream Destinations",
     "category": "Official Local / Live Event",
@@ -137,6 +184,43 @@
     "is_regional": true,
     "source": "PokemonGOLive.com",
     "link": "https://pokemongolive.com/news/go-battle-league-daydream-destinations",
+    "locations": []
+  },
+  {
+    "id": "pogo-gl-2026_ana_blue",
+    "title": "[Global News] 2026_Ana_Blue",
+    "category": "Official Local / Live Event",
+    "region": "Global",
+    "description": "Official Pokémon GO Live (Global) post. Click Details to verify exact hours.",
+    "start_utc": "2026-11-20T00:00:00Z",
+    "end_utc": "2027-08-31T23:59:00Z",
+    "local_timezone": "UTC",
+    "is_regional": true,
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/news/2026_ana_blue",
+    "locations": [
+      {
+        "name": "Chubu Centrair International Airport",
+        "coords": "34.8587, 136.8114"
+      },
+      {
+        "name": "Noto Airport",
+        "coords": "37.2939, 136.961"
+      }
+    ]
+  },
+  {
+    "id": "pogo-gl-pokemon-crocs-2026",
+    "title": "[Global News] Pokemon Crocs 2026",
+    "category": "Official Local / Live Event",
+    "region": "Indonesia",
+    "description": "Official Pokémon GO Live (Indonesia) post. Click Details to verify exact hours.",
+    "start_utc": "2026-11-16T00:00:00Z",
+    "end_utc": "2027-12-31T23:59:00Z",
+    "local_timezone": "UTC",
+    "is_regional": true,
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/news/pokemon-crocs-2026",
     "locations": []
   },
   {
@@ -179,76 +263,6 @@
     "is_regional": true,
     "source": "PokemonGOLive.com",
     "link": "https://pokemongolive.com/ja/news/gmax-inteleon-returns",
-    "locations": []
-  },
-  {
-    "id": "pogo-ja-froslass-super-mega-raid-day-2027",
-    "title": "[Japan News] Froslass Super Mega Raid Day 2027",
-    "category": "Official Regional News",
-    "region": "Indonesia",
-    "description": "Official Pokémon GO Live (Indonesia) post. Click Details to verify exact hours.",
-    "start_utc": "2026-12-02T00:00:00Z",
-    "end_utc": "2027-01-25T23:59:00Z",
-    "local_timezone": "Asia/Tokyo",
-    "is_regional": true,
-    "source": "PokemonGOLive.com",
-    "link": "https://pokemongolive.com/ja/news/froslass-super-mega-raid-day-2027",
-    "locations": []
-  },
-  {
-    "id": "pogo-ja-winter-marathon-warming-up-2027",
-    "title": "[Japan News] Winter Marathon Warming Up 2027",
-    "category": "Official Regional News",
-    "region": "Indonesia",
-    "description": "Official Pokémon GO Live (Indonesia) post. Click Details to verify exact hours.",
-    "start_utc": "2026-12-02T00:00:00Z",
-    "end_utc": "2027-01-13T23:59:00Z",
-    "local_timezone": "Asia/Tokyo",
-    "is_regional": true,
-    "source": "PokemonGOLive.com",
-    "link": "https://pokemongolive.com/ja/news/winter-marathon-warming-up-2027",
-    "locations": []
-  },
-  {
-    "id": "pogo-ja-communityday-january-2027-charcadet",
-    "title": "[Japan News] Communityday January 2027 Charcadet",
-    "category": "Official Regional News",
-    "region": "Indonesia",
-    "description": "Official Pokémon GO Live (Indonesia) post. Click Details to verify exact hours.",
-    "start_utc": "2026-12-04T00:00:00Z",
-    "end_utc": "2027-01-16T23:59:00Z",
-    "local_timezone": "Asia/Tokyo",
-    "is_regional": true,
-    "source": "PokemonGOLive.com",
-    "link": "https://pokemongolive.com/ja/news/communityday-january-2027-charcadet",
-    "locations": []
-  },
-  {
-    "id": "pogo-ja-communitydayclassic-treecko-jan-2027",
-    "title": "[Japan News] Communitydayclassic Treecko Jan 2027",
-    "category": "Official Regional News",
-    "region": "Indonesia",
-    "description": "Official Pokémon GO Live (Indonesia) post. Click Details to verify exact hours.",
-    "start_utc": "2026-12-04T00:00:00Z",
-    "end_utc": "2027-01-02T23:59:00Z",
-    "local_timezone": "Asia/Tokyo",
-    "is_regional": true,
-    "source": "PokemonGOLive.com",
-    "link": "https://pokemongolive.com/ja/news/communitydayclassic-treecko-jan-2027",
-    "locations": []
-  },
-  {
-    "id": "pogo-ja-new-years-2027",
-    "title": "[Japan News] New Years 2027",
-    "category": "Official Regional News",
-    "region": "Indonesia",
-    "description": "Official Pokémon GO Live (Indonesia) post. Click Details to verify exact hours.",
-    "start_utc": "2026-12-07T00:00:00Z",
-    "end_utc": "2027-01-04T23:59:00Z",
-    "local_timezone": "Asia/Tokyo",
-    "is_regional": true,
-    "source": "PokemonGOLive.com",
-    "link": "https://pokemongolive.com/ja/news/new-years-2027",
     "locations": []
   },
   {

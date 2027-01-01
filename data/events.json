@@ -54,454 +54,270 @@
     ]
   },
   {
-    "id": "pogo-gl-event-manila-30th-anniversary-2027",
-    "title": "[Global News] Event Manila 30Th Anniversary 2027",
+    "id": "pogo-gl-type-null-and-silvally",
+    "title": "[Global News] Type Null And Silvally",
     "category": "Official Local / Live Event",
     "region": "Global",
-    "description": "Official Pokémon GO Live (Global) news post. Click Details to check exact venue dates/coords.",
-    "start_utc": "2027-01-01T15:49:07Z",
-    "end_utc": "2027-01-15T15:49:07Z",
+    "description": "Official Pokémon GO Live (Global) post. Click Details to verify exact hours.",
+    "start_utc": "2026-12-18T00:00:00Z",
+    "end_utc": "2027-02-22T23:59:00Z",
     "local_timezone": "UTC",
+    "is_regional": true,
     "source": "PokemonGOLive.com",
-    "link": "https://pokemongolive.com/news/event-manila-30th-anniversary-2027",
-    "locations": [
-      {
-        "name": "Global Official Post",
-        "coords": "Check Details Link"
-      }
-    ]
+    "link": "https://pokemongolive.com/news/type-null-and-silvally",
+    "locations": []
+  },
+  {
+    "id": "pogo-gl-gone-fishing-2027",
+    "title": "[Global News] Gone Fishing 2027",
+    "category": "Official Local / Live Event",
+    "region": "Global",
+    "description": "Official Pokémon GO Live (Global) post. Click Details to verify exact hours.",
+    "start_utc": "2026-12-11T00:00:00Z",
+    "end_utc": "2027-01-27T23:59:00Z",
+    "local_timezone": "UTC",
+    "is_regional": true,
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/news/gone-fishing-2027",
+    "locations": []
+  },
+  {
+    "id": "pogo-gl-go-pass-january-2027",
+    "title": "[Global News] Go Pass January 2027",
+    "category": "Official Local / Live Event",
+    "region": "Global",
+    "description": "Official Pokémon GO Live (Global) post. Click Details to verify exact hours.",
+    "start_utc": "2026-12-14T00:00:00Z",
+    "end_utc": "2027-02-07T23:59:00Z",
+    "local_timezone": "UTC",
+    "is_regional": true,
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/news/go-pass-january-2027",
+    "locations": []
+  },
+  {
+    "id": "pogo-gl-gmax-inteleon-returns",
+    "title": "[Global News] Gmax Inteleon Returns",
+    "category": "Official Local / Live Event",
+    "region": "Global",
+    "description": "Official Pokémon GO Live (Global) post. Click Details to verify exact hours.",
+    "start_utc": "2026-12-18T00:00:00Z",
+    "end_utc": "2027-01-17T23:59:00Z",
+    "local_timezone": "UTC",
+    "is_regional": true,
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/news/gmax-inteleon-returns",
+    "locations": []
+  },
+  {
+    "id": "pogo-gl-froslass-super-mega-raid-day-2027",
+    "title": "[Global News] Froslass Super Mega Raid Day 2027",
+    "category": "Official Local / Live Event",
+    "region": "Global",
+    "description": "Official Pokémon GO Live (Global) post. Click Details to verify exact hours.",
+    "start_utc": "2026-12-02T00:00:00Z",
+    "end_utc": "2027-01-09T23:59:00Z",
+    "local_timezone": "UTC",
+    "is_regional": true,
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/news/froslass-super-mega-raid-day-2027",
+    "locations": []
+  },
+  {
+    "id": "pogo-gl-winter-marathon-warming-up-2027",
+    "title": "[Global News] Winter Marathon Warming Up 2027",
+    "category": "Official Local / Live Event",
+    "region": "Global",
+    "description": "Official Pokémon GO Live (Global) post. Click Details to verify exact hours.",
+    "start_utc": "2026-12-02T00:00:00Z",
+    "end_utc": "2027-01-13T23:59:00Z",
+    "local_timezone": "UTC",
+    "is_regional": true,
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/news/winter-marathon-warming-up-2027",
+    "locations": []
+  },
+  {
+    "id": "pogo-gl-communityday-january-2027-charcadet",
+    "title": "[Global News] Communityday January 2027 Charcadet",
+    "category": "Official Local / Live Event",
+    "region": "Global",
+    "description": "Official Pokémon GO Live (Global) post. Click Details to verify exact hours.",
+    "start_utc": "2026-12-04T00:00:00Z",
+    "end_utc": "2027-01-16T23:59:00Z",
+    "local_timezone": "UTC",
+    "is_regional": true,
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/news/communityday-january-2027-charcadet",
+    "locations": []
+  },
+  {
+    "id": "pogo-gl-communitydayclassic-treecko-jan-2027",
+    "title": "[Global News] Communitydayclassic Treecko Jan 2027",
+    "category": "Official Local / Live Event",
+    "region": "Global",
+    "description": "Official Pokémon GO Live (Global) post. Click Details to verify exact hours.",
+    "start_utc": "2026-12-04T00:00:00Z",
+    "end_utc": "2027-01-02T23:59:00Z",
+    "local_timezone": "UTC",
+    "is_regional": true,
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/news/communitydayclassic-treecko-jan-2027",
+    "locations": []
+  },
+  {
+    "id": "pogo-gl-new-years-2027",
+    "title": "[Global News] New Years 2027",
+    "category": "Official Local / Live Event",
+    "region": "Global",
+    "description": "Official Pokémon GO Live (Global) post. Click Details to verify exact hours.",
+    "start_utc": "2026-12-07T00:00:00Z",
+    "end_utc": "2027-01-04T23:59:00Z",
+    "local_timezone": "UTC",
+    "is_regional": true,
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/news/new-years-2027",
+    "locations": []
+  },
+  {
+    "id": "pogo-gl-pokemon-go-summer-splash-2026",
+    "title": "[Global News] Pokemon Go Summer Splash 2026",
+    "category": "Official Local / Live Event",
+    "region": "Global",
+    "description": "Official Pokémon GO Live (Global) post. Click Details to verify exact hours.",
+    "start_utc": "2026-12-04T00:00:00Z",
+    "end_utc": "2027-01-31T23:59:00Z",
+    "local_timezone": "UTC",
+    "is_regional": true,
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/news/pokemon-go-summer-splash-2026",
+    "locations": []
   },
   {
     "id": "pogo-gl-pikachus-indonesia-journey-2026",
     "title": "[Global News] Pikachus Indonesia Journey 2026",
     "category": "Official Local / Live Event",
     "region": "Global",
-    "description": "Official Pokémon GO Live (Global) news post. Click Details to check exact venue dates/coords.",
-    "start_utc": "2027-01-01T15:49:07Z",
-    "end_utc": "2027-01-15T15:49:07Z",
+    "description": "Official Pokémon GO Live (Global) post. Click Details to verify exact hours.",
+    "start_utc": "2026-11-30T00:00:00Z",
+    "end_utc": "2027-01-03T23:59:00Z",
     "local_timezone": "UTC",
+    "is_regional": true,
     "source": "PokemonGOLive.com",
     "link": "https://pokemongolive.com/news/pikachus-indonesia-journey-2026",
     "locations": [
       {
-        "name": "Global Official Post",
-        "coords": "Check Details Link"
+        "name": "Central Park Mall",
+        "coords": "-33.8846, 151.2007"
       }
     ]
+  },
+  {
+    "id": "pogo-gl-go-pass-december-2026",
+    "title": "[Global News] Go Pass December 2026",
+    "category": "Official Local / Live Event",
+    "region": "Global",
+    "description": "Official Pokémon GO Live (Global) post. Click Details to verify exact hours.",
+    "start_utc": "2026-11-17T00:00:00Z",
+    "end_utc": "2027-01-12T23:59:00Z",
+    "local_timezone": "UTC",
+    "is_regional": true,
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/news/go-pass-december-2026",
+    "locations": []
+  },
+  {
+    "id": "pogo-gl-go-battle-league-daydream-destinatio",
+    "title": "[Global News] Go Battle League Daydream Destinations",
+    "category": "Official Local / Live Event",
+    "region": "Global",
+    "description": "Official Pokémon GO Live (Global) post. Click Details to verify exact hours.",
+    "start_utc": "2026-11-24T00:00:00Z",
+    "end_utc": "2027-03-02T23:59:00Z",
+    "local_timezone": "UTC",
+    "is_regional": true,
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/news/go-battle-league-daydream-destinations",
+    "locations": []
   },
   {
     "id": "pogo-gl-2026_ana_blue",
     "title": "[Global News] 2026_Ana_Blue",
     "category": "Official Local / Live Event",
     "region": "Global",
-    "description": "Official Pokémon GO Live (Global) news post. Click Details to check exact venue dates/coords.",
-    "start_utc": "2027-01-01T15:49:07Z",
-    "end_utc": "2027-01-15T15:49:07Z",
+    "description": "Official Pokémon GO Live (Global) post. Click Details to verify exact hours.",
+    "start_utc": "2026-11-20T00:00:00Z",
+    "end_utc": "2027-08-31T23:59:00Z",
     "local_timezone": "UTC",
+    "is_regional": true,
     "source": "PokemonGOLive.com",
     "link": "https://pokemongolive.com/news/2026_ana_blue",
     "locations": [
       {
-        "name": "Global Official Post",
-        "coords": "Check Details Link"
+        "name": "Chubu Centrair International Airport",
+        "coords": "34.8587, 136.8114"
+      },
+      {
+        "name": "Noto Airport",
+        "coords": "37.2939, 136.961"
       }
     ]
+  },
+  {
+    "id": "pogo-gl-pokemon-crocs-2026",
+    "title": "[Global News] Pokemon Crocs 2026",
+    "category": "Official Local / Live Event",
+    "region": "Global",
+    "description": "Official Pokémon GO Live (Global) post. Click Details to verify exact hours.",
+    "start_utc": "2026-11-16T00:00:00Z",
+    "end_utc": "2027-12-31T23:59:00Z",
+    "local_timezone": "UTC",
+    "is_regional": true,
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/news/pokemon-crocs-2026",
+    "locations": []
   },
   {
     "id": "pogo-ja-type-null-and-silvally",
     "title": "[Japan News] Type Null And Silvally",
     "category": "Official Regional News",
     "region": "Japan",
-    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
-    "start_utc": "2027-01-01T15:49:07Z",
-    "end_utc": "2027-01-15T15:49:07Z",
+    "description": "Official Pokémon GO Live (Japan) post. Click Details to verify exact hours.",
+    "start_utc": "2026-12-18T00:00:00Z",
+    "end_utc": "2027-03-01T23:59:00Z",
     "local_timezone": "Asia/Tokyo",
+    "is_regional": true,
     "source": "PokemonGOLive.com",
     "link": "https://pokemongolive.com/ja/news/type-null-and-silvally",
-    "locations": [
-      {
-        "name": "Japan Official Post",
-        "coords": "Check Details Link"
-      }
-    ]
+    "locations": []
   },
   {
     "id": "pogo-ja-gone-fishing-2027",
     "title": "[Japan News] Gone Fishing 2027",
     "category": "Official Regional News",
     "region": "Japan",
-    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
-    "start_utc": "2027-01-01T15:49:07Z",
-    "end_utc": "2027-01-15T15:49:07Z",
+    "description": "Official Pokémon GO Live (Japan) post. Click Details to verify exact hours.",
+    "start_utc": "2026-12-11T00:00:00Z",
+    "end_utc": "2027-01-27T23:59:00Z",
     "local_timezone": "Asia/Tokyo",
+    "is_regional": true,
     "source": "PokemonGOLive.com",
     "link": "https://pokemongolive.com/ja/news/gone-fishing-2027",
-    "locations": [
-      {
-        "name": "Japan Official Post",
-        "coords": "Check Details Link"
-      }
-    ]
+    "locations": []
   },
   {
     "id": "pogo-ja-gmax-inteleon-returns",
     "title": "[Japan News] Gmax Inteleon Returns",
     "category": "Official Regional News",
     "region": "Japan",
-    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
-    "start_utc": "2027-01-01T15:49:07Z",
-    "end_utc": "2027-01-15T15:49:07Z",
+    "description": "Official Pokémon GO Live (Japan) post. Click Details to verify exact hours.",
+    "start_utc": "2026-12-18T00:00:00Z",
+    "end_utc": "2027-01-17T23:59:00Z",
     "local_timezone": "Asia/Tokyo",
+    "is_regional": true,
     "source": "PokemonGOLive.com",
     "link": "https://pokemongolive.com/ja/news/gmax-inteleon-returns",
-    "locations": [
-      {
-        "name": "Japan Official Post",
-        "coords": "Check Details Link"
-      }
-    ]
-  },
-  {
-    "id": "pogo-ja-froslass-super-mega-raid-day-2027",
-    "title": "[Japan News] Froslass Super Mega Raid Day 2027",
-    "category": "Official Regional News",
-    "region": "Japan",
-    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
-    "start_utc": "2027-01-01T15:49:07Z",
-    "end_utc": "2027-01-15T15:49:07Z",
-    "local_timezone": "Asia/Tokyo",
-    "source": "PokemonGOLive.com",
-    "link": "https://pokemongolive.com/ja/news/froslass-super-mega-raid-day-2027",
-    "locations": [
-      {
-        "name": "Japan Official Post",
-        "coords": "Check Details Link"
-      }
-    ]
-  },
-  {
-    "id": "pogo-ja-winter-marathon-warming-up-2027",
-    "title": "[Japan News] Winter Marathon Warming Up 2027",
-    "category": "Official Regional News",
-    "region": "Japan",
-    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
-    "start_utc": "2027-01-01T15:49:07Z",
-    "end_utc": "2027-01-15T15:49:07Z",
-    "local_timezone": "Asia/Tokyo",
-    "source": "PokemonGOLive.com",
-    "link": "https://pokemongolive.com/ja/news/winter-marathon-warming-up-2027",
-    "locations": [
-      {
-        "name": "Japan Official Post",
-        "coords": "Check Details Link"
-      }
-    ]
-  },
-  {
-    "id": "pogo-ja-communityday-january-2027-charcadet",
-    "title": "[Japan News] Communityday January 2027 Charcadet",
-    "category": "Official Regional News",
-    "region": "Japan",
-    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
-    "start_utc": "2027-01-01T15:49:07Z",
-    "end_utc": "2027-01-15T15:49:07Z",
-    "local_timezone": "Asia/Tokyo",
-    "source": "PokemonGOLive.com",
-    "link": "https://pokemongolive.com/ja/news/communityday-january-2027-charcadet",
-    "locations": [
-      {
-        "name": "Japan Official Post",
-        "coords": "Check Details Link"
-      }
-    ]
-  },
-  {
-    "id": "pogo-ja-monthly-content-update-jan2027",
-    "title": "[Japan News] Monthly Content Update Jan2027",
-    "category": "Official Regional News",
-    "region": "Japan",
-    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
-    "start_utc": "2027-01-01T15:49:07Z",
-    "end_utc": "2027-01-15T15:49:07Z",
-    "local_timezone": "Asia/Tokyo",
-    "source": "PokemonGOLive.com",
-    "link": "https://pokemongolive.com/ja/news/monthly-content-update-jan2027",
-    "locations": [
-      {
-        "name": "Japan Official Post",
-        "coords": "Check Details Link"
-      }
-    ]
-  },
-  {
-    "id": "pogo-ja-communitydayclassic-treecko-jan-2027",
-    "title": "[Japan News] Communitydayclassic Treecko Jan 2027",
-    "category": "Official Regional News",
-    "region": "Japan",
-    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
-    "start_utc": "2027-01-01T15:49:07Z",
-    "end_utc": "2027-01-15T15:49:07Z",
-    "local_timezone": "Asia/Tokyo",
-    "source": "PokemonGOLive.com",
-    "link": "https://pokemongolive.com/ja/news/communitydayclassic-treecko-jan-2027",
-    "locations": [
-      {
-        "name": "Japan Official Post",
-        "coords": "Check Details Link"
-      }
-    ]
-  },
-  {
-    "id": "pogo-ja-new-years-2027",
-    "title": "[Japan News] New Years 2027",
-    "category": "Official Regional News",
-    "region": "Japan",
-    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
-    "start_utc": "2027-01-01T15:49:07Z",
-    "end_utc": "2027-01-15T15:49:07Z",
-    "local_timezone": "Asia/Tokyo",
-    "source": "PokemonGOLive.com",
-    "link": "https://pokemongolive.com/ja/news/new-years-2027",
-    "locations": [
-      {
-        "name": "Japan Official Post",
-        "coords": "Check Details Link"
-      }
-    ]
-  },
-  {
-    "id": "pogo-ja-winter-holiday-2026",
-    "title": "[Japan News] Winter Holiday 2026",
-    "category": "Official Regional News",
-    "region": "Japan",
-    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
-    "start_utc": "2027-01-01T15:49:07Z",
-    "end_utc": "2027-01-15T15:49:07Z",
-    "local_timezone": "Asia/Tokyo",
-    "source": "PokemonGOLive.com",
-    "link": "https://pokemongolive.com/ja/news/winter-holiday-2026",
-    "locations": [
-      {
-        "name": "Japan Official Post",
-        "coords": "Check Details Link"
-      }
-    ]
-  },
-  {
-    "id": "pogo-ja-live-events-ticketing-improvements-2",
-    "title": "[Japan News] Live Events Ticketing Improvements 2026",
-    "category": "Official Regional News",
-    "region": "Japan",
-    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
-    "start_utc": "2027-01-01T15:49:07Z",
-    "end_utc": "2027-01-15T15:49:07Z",
-    "local_timezone": "Asia/Tokyo",
-    "source": "PokemonGOLive.com",
-    "link": "https://pokemongolive.com/ja/news/live-events-ticketing-improvements-2026",
-    "locations": [
-      {
-        "name": "Japan Official Post",
-        "coords": "Check Details Link"
-      }
-    ]
-  },
-  {
-    "id": "pogo-ja-clone-special-raid-day-2026",
-    "title": "[Japan News] Clone Special Raid Day 2026",
-    "category": "Official Regional News",
-    "region": "Japan",
-    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
-    "start_utc": "2027-01-01T15:49:07Z",
-    "end_utc": "2027-01-15T15:49:07Z",
-    "local_timezone": "Asia/Tokyo",
-    "source": "PokemonGOLive.com",
-    "link": "https://pokemongolive.com/ja/news/clone-special-raid-day-2026",
-    "locations": [
-      {
-        "name": "Japan Official Post",
-        "coords": "Check Details Link"
-      }
-    ]
-  },
-  {
-    "id": "pogo-ja-gigantamax-inteleon-max-battle-day-2",
-    "title": "[Japan News] Gigantamax Inteleon Max Battle Day 2026",
-    "category": "Official Regional News",
-    "region": "Japan",
-    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
-    "start_utc": "2027-01-01T15:49:07Z",
-    "end_utc": "2027-01-15T15:49:07Z",
-    "local_timezone": "Asia/Tokyo",
-    "source": "PokemonGOLive.com",
-    "link": "https://pokemongolive.com/ja/news/gigantamax-inteleon-max-battle-day-2026",
-    "locations": [
-      {
-        "name": "Japan Official Post",
-        "coords": "Check Details Link"
-      }
-    ]
-  },
-  {
-    "id": "pogo-ja-pokemon-champions-celebration-event-",
-    "title": "[Japan News] Pokemon Champions Celebration Event 2026",
-    "category": "Official Regional News",
-    "region": "Japan",
-    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
-    "start_utc": "2027-01-01T15:49:07Z",
-    "end_utc": "2027-01-15T15:49:07Z",
-    "local_timezone": "Asia/Tokyo",
-    "source": "PokemonGOLive.com",
-    "link": "https://pokemongolive.com/ja/news/pokemon-champions-celebration-event-2026",
-    "locations": [
-      {
-        "name": "Japan Official Post",
-        "coords": "Check Details Link"
-      }
-    ]
-  },
-  {
-    "id": "pogo-ja-tropical-paradise-2026",
-    "title": "[Japan News] Tropical Paradise 2026",
-    "category": "Official Regional News",
-    "region": "Japan",
-    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
-    "start_utc": "2027-01-01T15:49:07Z",
-    "end_utc": "2027-01-15T15:49:07Z",
-    "local_timezone": "Asia/Tokyo",
-    "source": "PokemonGOLive.com",
-    "link": "https://pokemongolive.com/ja/news/tropical-paradise-2026",
-    "locations": [
-      {
-        "name": "Japan Official Post",
-        "coords": "Check Details Link"
-      }
-    ]
-  },
-  {
-    "id": "pogo-ja-choose-your-path-daydream-destinatio",
-    "title": "[Japan News] Choose Your Path Daydream Destinations 2026",
-    "category": "Official Regional News",
-    "region": "Japan",
-    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
-    "start_utc": "2027-01-01T15:49:07Z",
-    "end_utc": "2027-01-15T15:49:07Z",
-    "local_timezone": "Asia/Tokyo",
-    "source": "PokemonGOLive.com",
-    "link": "https://pokemongolive.com/ja/news/choose-your-path-daydream-destinations-2026",
-    "locations": [
-      {
-        "name": "Japan Official Post",
-        "coords": "Check Details Link"
-      }
-    ]
-  },
-  {
-    "id": "pogo-ja-go-pass-december-2026",
-    "title": "[Japan News] Go Pass December 2026",
-    "category": "Official Regional News",
-    "region": "Japan",
-    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
-    "start_utc": "2027-01-01T15:49:07Z",
-    "end_utc": "2027-01-15T15:49:07Z",
-    "local_timezone": "Asia/Tokyo",
-    "source": "PokemonGOLive.com",
-    "link": "https://pokemongolive.com/ja/news/go-pass-december-2026",
-    "locations": [
-      {
-        "name": "Japan Official Post",
-        "coords": "Check Details Link"
-      }
-    ]
-  },
-  {
-    "id": "pogo-ja-monthly-content-update-dec2026",
-    "title": "[Japan News] Monthly Content Update Dec2026",
-    "category": "Official Regional News",
-    "region": "Japan",
-    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
-    "start_utc": "2027-01-01T15:49:07Z",
-    "end_utc": "2027-01-15T15:49:07Z",
-    "local_timezone": "Asia/Tokyo",
-    "source": "PokemonGOLive.com",
-    "link": "https://pokemongolive.com/ja/news/monthly-content-update-dec2026",
-    "locations": [
-      {
-        "name": "Japan Official Post",
-        "coords": "Check Details Link"
-      }
-    ]
-  },
-  {
-    "id": "pogo-ja-go-battle-league-daydream-destinatio",
-    "title": "[Japan News] Go Battle League Daydream Destinations",
-    "category": "Official Regional News",
-    "region": "Japan",
-    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
-    "start_utc": "2027-01-01T15:49:07Z",
-    "end_utc": "2027-01-15T15:49:07Z",
-    "local_timezone": "Asia/Tokyo",
-    "source": "PokemonGOLive.com",
-    "link": "https://pokemongolive.com/ja/news/go-battle-league-daydream-destinations",
-    "locations": [
-      {
-        "name": "Japan Official Post",
-        "coords": "Check Details Link"
-      }
-    ]
-  },
-  {
-    "id": "pogo-ja-community-day-december-2026",
-    "title": "[Japan News] Community Day December 2026",
-    "category": "Official Regional News",
-    "region": "Japan",
-    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
-    "start_utc": "2027-01-01T15:49:07Z",
-    "end_utc": "2027-01-15T15:49:07Z",
-    "local_timezone": "Asia/Tokyo",
-    "source": "PokemonGOLive.com",
-    "link": "https://pokemongolive.com/ja/news/community-day-december-2026",
-    "locations": [
-      {
-        "name": "Japan Official Post",
-        "coords": "Check Details Link"
-      }
-    ]
-  },
-  {
-    "id": "pogo-ja-2026_ana_blue",
-    "title": "[Japan News] 2026_Ana_Blue",
-    "category": "Official Regional News",
-    "region": "Japan",
-    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
-    "start_utc": "2027-01-01T15:49:07Z",
-    "end_utc": "2027-01-15T15:49:07Z",
-    "local_timezone": "Asia/Tokyo",
-    "source": "PokemonGOLive.com",
-    "link": "https://pokemongolive.com/ja/news/2026_ana_blue",
-    "locations": [
-      {
-        "name": "Japan Official Post",
-        "coords": "Check Details Link"
-      }
-    ]
-  },
-  {
-    "id": "pogo-ja-duolingo-2026",
-    "title": "[Japan News] Duolingo 2026",
-    "category": "Official Regional News",
-    "region": "Japan",
-    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
-    "start_utc": "2027-01-01T15:49:07Z",
-    "end_utc": "2027-01-15T15:49:07Z",
-    "local_timezone": "Asia/Tokyo",
-    "source": "PokemonGOLive.com",
-    "link": "https://pokemongolive.com/ja/news/duolingo-2026",
-    "locations": [
-      {
-        "name": "Japan Official Post",
-        "coords": "Check Details Link"
-      }
-    ]
+    "locations": []
   },
   {
     "id": "ld-pokemonspotlighthour2026-12-31",
@@ -512,6 +328,7 @@
     "start_utc": "2026-12-31T18:00:00.000Z",
     "end_utc": "2026-12-31T19:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/pokemonspotlighthour2026-12-31/",
     "locations": []
@@ -525,6 +342,7 @@
     "start_utc": "2026-11-17T01:00:00.000Z",
     "end_utc": "2026-12-31T23:59:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/duolingo-timed-research-2026/",
     "locations": []
@@ -538,6 +356,7 @@
     "start_utc": "2027-01-02T14:00:00.000Z",
     "end_utc": "2027-01-02T17:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/january-communitydayclassic2027/",
     "locations": []
@@ -551,6 +370,7 @@
     "start_utc": "2026-12-15T10:00:00.000Z",
     "end_utc": "2027-01-03T10:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/earn-xp-every-day/",
     "locations": []
@@ -564,6 +384,7 @@
     "start_utc": "2026-12-29T10:00:00.000Z",
     "end_utc": "2027-01-04T20:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/new-years-2027/",
     "locations": []
@@ -577,6 +398,7 @@
     "start_utc": "2027-01-04T06:00:00.000Z",
     "end_utc": "2027-01-04T21:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/max-mondays-2027-01-04/",
     "locations": []
@@ -590,6 +412,7 @@
     "start_utc": "2026-12-01T10:00:00.000Z",
     "end_utc": "2027-01-05T10:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/go-pass-december-2026/",
     "locations": []
@@ -603,6 +426,7 @@
     "start_utc": "2026-12-29T21:00:00.000Z",
     "end_utc": "2027-01-05T21:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-2/",
     "locations": []
@@ -616,6 +440,7 @@
     "start_utc": "2026-12-02T06:00:00.000Z",
     "end_utc": "2027-01-05T22:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/shadow-dialga-in-shadow-raids-december-2026/",
     "locations": []
@@ -629,6 +454,7 @@
     "start_utc": "2026-12-30T06:00:00.000Z",
     "end_utc": "2027-01-05T22:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/mega-falinks-in-mega-raids-december-2026/",
     "locations": []
@@ -642,6 +468,7 @@
     "start_utc": "2026-12-30T06:00:00.000Z",
     "end_utc": "2027-01-05T22:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/tornadus-thundurus-landorus-therian-formes-in-5-star-raid-battles-december-2026/",
     "locations": []
@@ -655,6 +482,7 @@
     "start_utc": "2027-01-06T18:00:00.000Z",
     "end_utc": "2027-01-06T19:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/raidhour20270106/",
     "locations": []
@@ -668,6 +496,7 @@
     "start_utc": "2027-01-07T18:00:00.000Z",
     "end_utc": "2027-01-07T19:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/pokemonspotlighthour2027-01-07/",
     "locations": []
@@ -681,6 +510,7 @@
     "start_utc": "2027-01-09T14:00:00.000Z",
     "end_utc": "2027-01-09T17:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/froslass-super-mega-raid-day-2027/",
     "locations": []
@@ -694,6 +524,7 @@
     "start_utc": "2027-01-05T10:00:00.000Z",
     "end_utc": "2027-01-11T20:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/winter-marathon-warming-up-2027/",
     "locations": []
@@ -707,6 +538,7 @@
     "start_utc": "2027-01-11T06:00:00.000Z",
     "end_utc": "2027-01-11T21:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/max-mondays-2027-01-11/",
     "locations": []
@@ -720,6 +552,7 @@
     "start_utc": "2027-01-05T21:00:00.000Z",
     "end_utc": "2027-01-12T21:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_fighting-cup-great-league-edition/",
     "locations": []
@@ -733,6 +566,7 @@
     "start_utc": "2027-01-06T06:00:00.000Z",
     "end_utc": "2027-01-12T22:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/mega-latios-in-mega-raids-january-2027/",
     "locations": []
@@ -746,6 +580,7 @@
     "start_utc": "2027-01-13T18:00:00.000Z",
     "end_utc": "2027-01-13T19:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/raidhour20270113/",
     "locations": []
@@ -759,6 +594,7 @@
     "start_utc": "2027-01-14T18:00:00.000Z",
     "end_utc": "2027-01-14T19:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/pokemonspotlighthour2027-01-14/",
     "locations": []
@@ -772,6 +608,7 @@
     "start_utc": "2026-09-25T10:00:00.000Z",
     "end_utc": "2027-01-15T20:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/pokemon-x-adidas-2026/",
     "locations": []
@@ -785,6 +622,7 @@
     "start_utc": "2027-01-16T14:00:00.000Z",
     "end_utc": "2027-01-16T17:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/january-communityday2027/",
     "locations": []
@@ -798,6 +636,7 @@
     "start_utc": "2027-01-17T14:00:00.000Z",
     "end_utc": "2027-01-17T17:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/gigantamax-inteleon-max-battle-day-makeup/",
     "locations": []
@@ -811,6 +650,7 @@
     "start_utc": "2027-01-12T10:00:00.000Z",
     "end_utc": "2027-01-18T20:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/choose-your-path-daydream-destinations-2027-01-12/",
     "locations": []
@@ -824,6 +664,7 @@
     "start_utc": "2027-01-18T06:00:00.000Z",
     "end_utc": "2027-01-18T21:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/max-mondays-2027-01-18/",
     "locations": []
@@ -837,6 +678,7 @@
     "start_utc": "2027-01-12T21:00:00.000Z",
     "end_utc": "2027-01-19T21:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/gbl-daydream-destinations_ultra-league-mega-edition_jungle-cup-great-league-edition/",
     "locations": []
@@ -850,6 +692,7 @@
     "start_utc": "2027-01-13T06:00:00.000Z",
     "end_utc": "2027-01-19T22:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/mega-latias-in-mega-raids-january-2027/",
     "locations": []
@@ -863,6 +706,7 @@
     "start_utc": "2027-01-20T18:00:00.000Z",
     "end_utc": "2027-01-20T19:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/raidhour20270120/",
     "locations": []
@@ -876,6 +720,7 @@
     "start_utc": "2027-01-21T18:00:00.000Z",
     "end_utc": "2027-01-21T19:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/pokemonspotlighthour2027-01-21/",
     "locations": []
@@ -889,6 +734,7 @@
     "start_utc": "2027-01-23T14:00:00.000Z",
     "end_utc": "2027-01-23T17:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/gigantamax-toxtricity-max-battle-day-2027/",
     "locations": []
@@ -902,6 +748,7 @@
     "start_utc": "2027-01-19T10:00:00.000Z",
     "end_utc": "2027-01-25T20:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/gone-fishing-2027/",
     "locations": []
@@ -915,6 +762,7 @@
     "start_utc": "2027-01-25T06:00:00.000Z",
     "end_utc": "2027-01-25T21:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/max-mondays-2027-01-25/",
     "locations": []
@@ -928,6 +776,7 @@
     "start_utc": "2027-01-19T21:00:00.000Z",
     "end_utc": "2027-01-26T21:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/gbl-daydream-destinations_master-league-mega-edition_master-league/",
     "locations": []
@@ -941,6 +790,7 @@
     "start_utc": "2027-01-20T06:00:00.000Z",
     "end_utc": "2027-01-26T22:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/mega-mawile-in-mega-raids-january-2027/",
     "locations": []
@@ -954,6 +804,7 @@
     "start_utc": "2027-01-20T06:00:00.000Z",
     "end_utc": "2027-01-26T22:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/raikou-entei-suicune-in-5-star-raid-battles-january-2027/",
     "locations": []
@@ -967,6 +818,7 @@
     "start_utc": "2027-01-27T18:00:00.000Z",
     "end_utc": "2027-01-27T19:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/raidhour20270127/",
     "locations": []
@@ -980,6 +832,7 @@
     "start_utc": "2027-01-28T18:00:00.000Z",
     "end_utc": "2027-01-28T19:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/pokemonspotlighthour2027-01-28/",
     "locations": []
@@ -993,6 +846,7 @@
     "start_utc": "2027-01-30T14:00:00.000Z",
     "end_utc": "2027-01-30T17:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/super-mega-raid-day-january-30-2027/",
     "locations": []
@@ -1006,6 +860,7 @@
     "start_utc": "2027-01-26T10:00:00.000Z",
     "end_utc": "2027-02-01T20:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/choose-your-path-daydream-destinations-2027-01-26/",
     "locations": []
@@ -1019,6 +874,7 @@
     "start_utc": "2027-01-05T10:00:00.000Z",
     "end_utc": "2027-02-02T10:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/go-pass-january-2027/",
     "locations": []
@@ -1032,6 +888,7 @@
     "start_utc": "2027-01-26T21:00:00.000Z",
     "end_utc": "2027-02-02T21:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-3/",
     "locations": []
@@ -1045,6 +902,7 @@
     "start_utc": "2027-01-06T06:00:00.000Z",
     "end_utc": "2027-02-02T22:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/shadow-palkia-in-shadow-raids-january-2027/",
     "locations": []
@@ -1058,6 +916,7 @@
     "start_utc": "2027-01-27T06:00:00.000Z",
     "end_utc": "2027-02-02T22:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/mega-steelix-in-mega-raids-january-2027/",
     "locations": []
@@ -1071,6 +930,7 @@
     "start_utc": "2027-01-27T06:00:00.000Z",
     "end_utc": "2027-02-02T22:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/reshiram-in-5-star-raid-battles-january-2027/",
     "locations": []
@@ -1084,6 +944,7 @@
     "start_utc": "2027-02-06T14:00:00.000Z",
     "end_utc": "2027-02-06T17:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/february-communityday2027/",
     "locations": []
@@ -1097,6 +958,7 @@
     "start_utc": "2027-02-02T21:00:00.000Z",
     "end_utc": "2027-02-09T21:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_master-league/",
     "locations": []
@@ -1110,6 +972,7 @@
     "start_utc": "2027-02-13T14:00:00.000Z",
     "end_utc": "2027-02-13T17:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/raid-day-february-2027/",
     "locations": []
@@ -1123,6 +986,7 @@
     "start_utc": "2027-02-09T21:00:00.000Z",
     "end_utc": "2027-02-16T21:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/gbl-daydream-destinations_ultra-league-mega-edition_love-cup-great-league-edition_2027-go-euic-cup/",
     "locations": []
@@ -1136,6 +1000,7 @@
     "start_utc": "2027-02-19T01:00:00.000Z",
     "end_utc": "2027-02-21T09:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/pokemon-go-tour-alola-kaohsiung-2027/",
     "locations": []
@@ -1149,6 +1014,7 @@
     "start_utc": "2027-02-19T09:00:00.000Z",
     "end_utc": "2027-02-21T11:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/ultra-night-pokemon-go-tour-alola-kaohsiung-2027/",
     "locations": []
@@ -1162,6 +1028,7 @@
     "start_utc": "2027-02-19T17:00:00.000Z",
     "end_utc": "2027-02-22T01:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/pokemon-go-tour-alola-los-angeles-2027/",
     "locations": []
@@ -1175,6 +1042,7 @@
     "start_utc": "2027-02-16T10:00:00.000Z",
     "end_utc": "2027-02-21T20:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/choose-your-path-daydream-destinations-2027-02-16/",
     "locations": []
@@ -1188,6 +1056,7 @@
     "start_utc": "2027-02-20T02:00:00.000Z",
     "end_utc": "2027-02-22T04:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/ultra-night-pokemon-go-tour-alola-los-angeles-2027/",
     "locations": []
@@ -1201,6 +1070,7 @@
     "start_utc": "2027-02-16T21:00:00.000Z",
     "end_utc": "2027-02-23T21:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/gbl-daydream-destinations_master-league-mega-edition_mega-catch-cup-great-league-edition_2027-go-euic-cup/",
     "locations": []
@@ -1214,6 +1084,7 @@
     "start_utc": "2027-02-27T10:00:00.000Z",
     "end_utc": "2027-02-28T18:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/pokemon-go-tour-alola-global-2027/",
     "locations": []
@@ -1227,6 +1098,7 @@
     "start_utc": "2026-12-01T10:00:00.000Z",
     "end_utc": "2027-03-01T10:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/season-25-daydream-destinations/",
     "locations": []
@@ -1240,6 +1112,7 @@
     "start_utc": "2027-02-23T21:00:00.000Z",
     "end_utc": "2027-03-02T21:00:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition_mega-catch-cup-great-league-edition/",
     "locations": []
@@ -1253,6 +1126,7 @@
     "start_utc": "2027-05-03T17:00:00.000Z",
     "end_utc": "2027-05-08T23:59:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/minior-showers-eta-aquariids-2027/",
     "locations": []
@@ -1266,6 +1140,7 @@
     "start_utc": "2027-07-28T17:00:00.000Z",
     "end_utc": "2027-08-02T23:59:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/minior-showers-southern-delta-aquariids-2027/",
     "locations": []
@@ -1279,6 +1154,7 @@
     "start_utc": "2027-08-10T17:00:00.000Z",
     "end_utc": "2027-08-15T23:59:00.000Z",
     "local_timezone": "LOCAL",
+    "is_regional": false,
     "source": "LeekDuck / ScrapedDuck",
     "link": "https://leekduck.com/events/minior-showers-perseids-2027/",
     "locations": []

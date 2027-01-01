@@ -4,160 +4,84 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PoGO Global &amp; Local Event Tracker</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: #020617; color: #f1f5f9; line-height: 1.45; padding-bottom: 2.5rem; }
-    header { background: #0f172a; border-bottom: 1px solid #1e293b; padding: 0.9rem 1rem; position: sticky; top: 0; z-index: 10; }
-    .wrap { max-width: 1140px; margin: 0 auto; }
-    .top-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
-    h1 { color: #34d399; font-size: 1.15rem; font-weight: 700; }
-    .sub { color: #94a3b8; font-size: 0.75rem; }
-    .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; align-items: center; }
-    select, input, textarea { background: #1e293b; color: #f1f5f9; border: 1px solid #334155; border-radius: 0.5rem; padding: 0.42rem 0.65rem; font-size: 0.8rem; }
-    #search-input { flex: 1; min-width: 200px; }
-    .chk-label { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.78rem; color: #cbd5e1; background: #1e293b; border: 1px solid #334155; padding: 0.4rem 0.65rem; border-radius: 0.5rem; cursor: pointer; user-select: none; }
-    button { background: #1e293b; color: #6ee7b7; border: 1px solid #334155; border-radius: 0.4rem; padding: 0.35rem 0.65rem; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
-    button:hover { background: #334155; }
-    .btn-primary { background: #059669; color: #fff; border: none; }
-    .btn-primary:hover { background: #10b981; }
-    main { padding: 1rem; }
-    #status-bar { display: flex; flex-wrap: wrap; justify-content: space-between; font-size: 0.78rem; color: #94a3b8; margin-bottom: 0.85rem; gap: 0.5rem; }
-    #clock-display { color: #34d399; font-family: monospace; }
-    #events-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 0.85rem; }
-    article { background: #0f172a; border: 1px solid #1e293b; border-radius: 0.75rem; padding: 0.9rem; display: flex; flex-direction: column; justify-content: space-between; }
-    article.has-coords { border-color: #065f46; background: linear-gradient(180deg, #064e3b22 0%, #0f172a 40%); }
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; font-size: 0.7rem; }
-    .badge { padding: 0.15rem 0.5rem; border-radius: 999px; font-weight: 600; border: 1px solid; }
-    .b-active { background: #065f4655; color: #6ee7b7; border-color: #059669; }
-    .b-upcoming { background: #78350f55; color: #fcd34d; border-color: #d97706; }
-    .meta { color: #94a3b8; text-align: right; }
-    article h2 { font-size: 0.95rem; color: #f8fafc; margin-bottom: 0.25rem; }
-    .desc { font-size: 0.76rem; color: #94a3b8; margin-bottom: 0.65rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .time-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; font-size: 0.72rem; margin-bottom: 0.5rem; }
-    .time-box { background: #020617; border: 1px solid #1e293b; padding: 0.45rem; border-radius: 0.45rem; }
-    .time-box.user-tz { border-color: #065f46; background: #022c2233; }
-    .t-lbl { font-size: 0.65rem; text-transform: uppercase; color: #64748b; margin-bottom: 0.15rem; }
-    .user-tz .t-lbl { color: #34d399; }
-    .mono { font-family: monospace; color: #e2e8f0; }
-    .coords-box { border-top: 1px solid #1e293b; padding-top: 0.5rem; margin-top: 0.35rem; }
-    .coords-title { font-size: 0.68rem; text-transform: uppercase; color: #34d399; font-weight: 700; margin-bottom: 0.35rem; }
-    .coord-row { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; background: #020617; border: 1px solid #1e293b; padding: 0.35rem 0.5rem; border-radius: 0.4rem; margin-bottom: 0.3rem; font-size: 0.73rem; }
-    .coord-info { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; padding-top: 0.45rem; border-top: 1px solid #1e293b88; font-size: 0.7rem; color: #64748b; }
-    .card-foot a { color: #34d399; text-decoration: none; }
-    .hidden { display: none !important; }
-    #event-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; padding: 1rem; z-index: 50; }
-    #event-modal > div { background: #0f172a; border: 1px solid #334155; border-radius: 0.75rem; padding: 1.1rem; max-width: 460px; width: 100%; max-height: 90vh; overflow-y: auto; }
-    #json-gen-form input, #json-gen-form select, #json-gen-form textarea { width: 100%; margin-bottom: 0.5rem; }
-    #json-output { background: #020617; border: 1px solid #1e293b; padding: 0.5rem; border-radius: 0.4rem; font-size: 0.7rem; color: #6ee7b7; overflow-x: auto; margin-top: 0.4rem; }
-    footer { text-align: center; font-size: 0.72rem; color: #64748b; padding: 1rem; border-top: 1px solid #1e293b; margin-top: 1.5rem; }
-    footer a { color: #34d399; }
-  </style>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header>
     <div class="wrap">
       <div class="top-row">
         <div>
-          <h1>PoGO Global &amp; Local Event Tracker</h1>
-          <div class="sub">Local venue times, custom spoofing timezone &amp; 1-click coordinates</div>
+          <h1>PoGO Event Tracker</h1>
+          <div class="sub">Venue times, spoofing timezone &amp; coordinates</div>
         </div>
-        <div style="display:flex; gap:0.5rem; align-items:center;">
-          <select id="tz-select" aria-label="Your Timezone">
+        <div class="controls">
+          <select id="tz-select" aria-label="Timezone">
             <option value="Asia/Hong_Kong" selected>HKT (UTC+8)</option>
             <option value="Asia/Tokyo">JST / Japan (UTC+9)</option>
             <option value="Asia/Seoul">KST / Korea (UTC+9)</option>
             <option value="Asia/Taipei">CST / Taiwan (UTC+8)</option>
             <option value="Asia/Singapore">SGT (UTC+8)</option>
+            <option value="Asia/Manila">PHT / Manila (UTC+8)</option>
             <option value="Asia/Jakarta">WIB / Jakarta (UTC+7)</option>
-            <option value="America/New_York">New York (EST/EDT)</option>
-            <option value="America/Los_Angeles">Los Angeles (PST/PDT)</option>
-            <option value="Europe/London">London (GMT/BST)</option>
+            <option value="America/New_York">New York (EST)</option>
+            <option value="America/Los_Angeles">Los Angeles (PST)</option>
+            <option value="Europe/London">London (GMT)</option>
             <option value="UTC">UTC</option>
           </select>
           <button id="open-modal-btn" class="btn-primary">+ Add Event</button>
         </div>
       </div>
-
+      <div class="pills" id="cat-pills">
+        <button class="pill active" data-cat="all">All Events</button>
+        <button class="pill" data-cat="coords">Local / Coords</button>
+        <button class="pill" data-cat="community-day">Community Day</button>
+        <button class="pill" data-cat="spotlight">Spotlight Hour</button>
+        <button class="pill" data-cat="raid">Raids / Max</button>
+        <button class="pill" data-cat="hatch-research">Hatch / Research</button>
+        <button class="pill" data-cat="gbl">GO Battle League</button>
+      </div>
       <div class="controls">
-        <select id="cat-select" aria-label="Event Type">
-          <option value="all">All Event Types</option>
-          <option value="coords">Local / Has Coordinates</option>
-          <option value="community-day">Community Day</option>
-          <option value="spotlight">Spotlight Hour</option>
-          <option value="raid">Raids / Raid Hour / Max Battles</option>
-          <option value="hatch-research">Hatch Day / Research / Timed</option>
-          <option value="gbl">GO Battle League</option>
-        </select>
-
         <select id="status-select" aria-label="Status">
           <option value="all">Active &amp; Upcoming</option>
           <option value="active">Active Now</option>
           <option value="upcoming">Upcoming Only</option>
         </select>
-
-        <label class="chk-label">
-          <input type="checkbox" id="hide-long" checked />
-          Hide 14d+ Seasons
-        </label>
-
-        <input id="search-input" type="text" placeholder="Search Pokémon, airport, Korea, Indonesia..." />
+        <label class="chk-label"><input type="checkbox" id="hide-long" checked /> Hide 14d+ Seasons</label>
+        <input id="search-input" type="text" placeholder="Search Pok&eacute;mon, airport, Korea, Indonesia..." />
       </div>
     </div>
   </header>
 
   <main class="wrap">
-    <div id="status-bar">
-      <span id="event-count">Loading events...</span>
-      <span id="clock-display"></span>
-    </div>
+    <div id="status-bar"><span id="event-count">Loading...</span><span id="clock-display"></span></div>
     <div id="events-grid"></div>
   </main>
 
   <div id="event-modal" class="hidden">
     <div>
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
-        <strong style="color:#34d399; font-size:0.95rem;">Add Threads / Local Event</strong>
-        <button id="close-modal-btn">&times;</button>
-      </div>
-      <form id="json-gen-form">
-        <input id="ev-title" required placeholder="Event Title (e.g., Indonesian Batik Pikachu)" />
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.4rem;">
-          <input id="ev-region" required placeholder="Region (e.g., Indonesia)" />
-          <select id="ev-tz">
-            <option value="Asia/Jakarta">Jakarta (WIB / UTC+7)</option>
-            <option value="Asia/Makassar">Bali (WITA / UTC+8)</option>
-            <option value="Asia/Tokyo">Japan (JST / UTC+9)</option>
-            <option value="Asia/Seoul">Korea (KST / UTC+9)</option>
-            <option value="Asia/Taipei">Taiwan (CST / UTC+8)</option>
-            <option value="Asia/Hong_Kong">Hong Kong (HKT / UTC+8)</option>
-            <option value="America/New_York">US East (EST/EDT)</option>
-            <option value="America/Los_Angeles">US West (PST/PDT)</option>
-          </select>
-        </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.4rem;">
-          <input id="ev-start" required placeholder="Start: 2027-01-15 10:00" />
-          <input id="ev-end" required placeholder="End: 2027-01-18 20:00" />
-        </div>
-        <input id="ev-desc" placeholder="Description (spawns, raids, stamp rally...)" />
-        <textarea id="ev-locs" rows="3" placeholder="Locations (one per line):&#10;Gelora Bung Karno | -6.2186, 106.8025"></textarea>
-        <button type="submit" class="btn-primary" style="width:100%; padding:0.5rem;">Generate JSON &amp; Preview</button>
+      <div class="top-row"><strong style="color:#34d399">Add Local Event</strong><button id="close-modal-btn">&times;</button></div>
+      <form id="json-gen-form" style="margin-top:0.6rem">
+        <input id="ev-title" required placeholder="Event Title" />
+        <input id="ev-region" required placeholder="Region (e.g., Indonesia)" />
+        <select id="ev-tz">
+          <option value="Asia/Jakarta">Jakarta (WIB)</option>
+          <option value="Asia/Tokyo">Japan (JST)</option>
+          <option value="Asia/Seoul">Korea (KST)</option>
+          <option value="Asia/Hong_Kong">Hong Kong (HKT)</option>
+          <option value="Asia/Manila">Manila (PHT)</option>
+        </select>
+        <input id="ev-start" required placeholder="Start: 2027-01-15 10:00" />
+        <input id="ev-end" required placeholder="End: 2027-01-18 20:00" />
+        <input id="ev-desc" placeholder="Description" />
+        <textarea id="ev-locs" rows="3" placeholder="Place Name | lat, long"></textarea>
+        <button type="submit" class="btn-primary" style="width:100%">Generate JSON</button>
       </form>
-      <div id="json-output-box" class="hidden" style="margin-top:0.75rem;">
-        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.72rem; color:#94a3b8;">
-          <span>Paste into <code>data/manual_events.json</code>:</span>
-          <button id="copy-json-btn">Copy JSON</button>
-        </div>
+      <div id="json-output-box" class="hidden" style="margin-top:0.6rem">
+        <button id="copy-json-btn">Copy JSON</button>
         <pre id="json-output"></pre>
       </div>
     </div>
   </div>
- <footer>
-    Data from manual community submissions,
-    <a href="https://github.com" target="_blank" rel="noopener">ScrapedDuck</a> &amp;
-    <a href="https://leekduck.com" target="_blank" rel="noopener">LeekDuck</a>.
-  </footer>
-
   <script src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "manual-ana-squirtle-jp",
+    "title": "ANA Pokémon GO Airport Background Raids (Squirtle)",
+    "category": "Local Raid / Sponsored",
+    "region": "Japan",
+    "description": "Special location background Squirtle raids & stamp rally across 6 major Japanese airports.",
+    "start_utc": "2027-01-01T00:00:00Z",
+    "end_utc": "2027-01-31T11:00:00Z",
+    "local_timezone": "Asia/Tokyo",
+    "source": "Threads / Local Community",
+    "locations": [
+      { "name": "Haneda Airport (HND) - Terminal 2", "coords": "35.5494, 139.7798" },
+      { "name": "Narita Airport (NRT) - Terminal 1", "coords": "35.7720, 140.3929" },
+      { "name": "Kansai International Airport (KIX)", "coords": "34.4320, 135.2304" },
+      { "name": "New Chitose Airport (CTS)", "coords": "42.7752, 141.6923" },
+      { "name": "Fukuoka Airport (FUK)", "coords": "33.5859, 130.4507" },
+      { "name": "Naha Airport (OKA)", "coords": "26.1958, 127.6458" }
+    ]
+  },
+  {
+    "id": "manual-kr-fossil-museum",
+    "title": "Korean Fossil Museum & Heritage Stamp Rally",
+    "category": "Stamp Rally / Local Spawn",
+    "region": "South Korea",
+    "description": "Increased fossil spawns, themed PokéStops, and exclusive research tasks around the museum plaza.",
+    "start_utc": "2027-01-05T01:00:00Z",
+    "end_utc": "2027-01-20T09:00:00Z",
+    "local_timezone": "Asia/Seoul",
+    "source": "Threads",
+    "locations": [
+      { "name": "Gwacheon National Science Museum Plaza", "coords": "37.4385, 127.0055" }
+    ]
+  }
+]

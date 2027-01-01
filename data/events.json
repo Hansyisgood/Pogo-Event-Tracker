@@ -206,6 +206,26 @@
       {
         "name": "Noto Airport",
         "coords": "37.2939, 136.961"
+      },
+      {
+        "name": "Hiroshima Airport",
+        "coords": "34.4375, 132.9195"
+      },
+      {
+        "name": "Okayama Airport",
+        "coords": "34.757, 133.8539"
+      },
+      {
+        "name": "Osaka Itami Airport",
+        "coords": "34.784, 135.439"
+      },
+      {
+        "name": "Kansai International Airport",
+        "coords": "34.4342, 135.2225"
+      },
+      {
+        "name": "Kobe Airport",
+        "coords": "34.6343, 135.2279"
       }
     ]
   },

@@ -1,4 +1,4 @@
-let allEvents = [];
+let allEvents = new Array();
 const $ = (id) => document.getElementById(id);
 const tzSelect = $("tz-select"), catSelect = $("cat-select"), statusSelect = $("status-select"), hideLong = $("hide-long"), searchInput = $("search-input");
 
@@ -60,7 +60,7 @@ function renderEvents() {
       if (stFilter !== "all" && st.state !== stFilter) return false;
       if (!matchesCategory(ev, cat)) return false;
       if (q) {
-        const locs = (ev.locations || []).map((l) => l.name + " " + l.coords).join(" ");
+        const locs = (ev.locations || new Array()).map((l) => l.name + " " + l.coords).join(" ");
         if (!(ev.title + " " + ev.region + " " + ev.category + " " + ev.description + " " + locs).toLowerCase().includes(q)) return false;
       }
       return true;
@@ -104,7 +104,7 @@ $("close-modal-btn").addEventListener("click", () => $("event-modal").classList.
 $("json-gen-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const title = $("ev-title").value.trim(), region = $("ev-region").value.trim(), tz = $("ev-tz").value, off = TZ_OFFSETS[tz] || "+00:00";
-  const locations = $("ev-locs").value.trim() ? $("ev-locs").value.trim().split("\n").map((l) => { const p = l.split("|").map((s) => s.trim()); return { name: p[0] || "Spot", coords: p[1] || "" }; }) : [];
+  const locations = $("ev-locs").value.trim() ? $("ev-locs").value.trim().split("\n").map((l) => { const p = l.split("|").map((s) => s.trim()); return { name: p.at(0) || "Spot", coords: p.at(1) || "" }; }) : new Array();
   const obj = {
     id: "manual-" + title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 28) + "-" + Date.now().toString().slice(-4),
     title, category: "Local / Community Event", region, description: $("ev-desc").value.trim() || "Community-spotted local event.",

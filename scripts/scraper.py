@@ -160,7 +160,7 @@ def parse_pogo_official_news():
                 geo_hint = country_match.group(1) if country_match else ("" if region_name == "Global" else region_name)
 
                 locations = []
-                venues = list(dict.fromkeys(VENUE_RE.findall(clean_text)))[:2]
+                venues = list(dict.fromkeys(VENUE_RE.findall(clean_text)))[:8]
                 for v in venues:
                     coords = geocode_venue(v, geo_hint)
                     if coords:

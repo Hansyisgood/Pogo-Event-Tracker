@@ -9,9 +9,14 @@
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-10">
     <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-      <div>
-        <h1 class="text-xl font-bold text-emerald-400">PoGO Global &amp; Local Event Tracker</h1>
-        <p class="text-xs text-slate-400">Live local venue times, custom spoofing timezone &amp; 1-click coordinates</p>
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-xl font-bold text-emerald-400">PoGO Global &amp; Local Event Tracker</h1>
+          <p class="text-xs text-slate-400">Live local venue times, custom spoofing timezone &amp; 1-click coordinates</p>
+        </div>
+        <button id="open-modal-btn" class="md:hidden bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-2 rounded-lg transition">
+          + Add Event
+        </button>
       </div>
       <div class="flex flex-wrap items-center gap-3">
         <div class="flex flex-col">
@@ -38,6 +43,9 @@
             <option value="upcoming">Upcoming</option>
           </select>
         </div>
+        <button id="open-modal-btn-desktop" class="hidden md:inline-flex self-end bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition">
+          + Add Event JSON
+        </button>
       </div>
     </div>
     <div class="max-w-6xl mx-auto px-4 pb-3">
@@ -57,6 +65,74 @@
     </div>
     <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
   </main>
+
+  <!-- Add Event JSON Generator Modal -->
+  <div id="event-modal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-700 rounded-xl max-w-lg w-full p-5 space-y-4 my-8">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h2 class="text-base font-bold text-emerald-400">Generate manual_events.json Entry</h2>
+        <button id="close-modal-btn" class="text-slate-400 hover:text-white text-lg leading-none">&times;</button>
+      </div>
+
+      <form id="json-gen-form" class="space-y-3 text-xs">
+        <div>
+          <label class="block text-slate-400 mb-1">Event Title</label>
+          <input id="ev-title" required placeholder="e.g., Indonesian Batik Pikachu Event" class="w-full bg-slate-800 border border-slate-700 rounded px-3 py-2 text-slate-100" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-slate-400 mb-1">Region / Country</label>
+            <input id="ev-region" required placeholder="e.g., Indonesia" class="w-full bg-slate-800 border border-slate-700 rounded px-3 py-2 text-slate-100" />
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">Venue Local Timezone</label>
+            <select id="ev-tz" class="w-full bg-slate-800 border border-slate-700 rounded px-3 py-2 text-slate-100">
+              <option value="Asia/Jakarta">Jakarta / Java (WIB / UTC+7)</option>
+              <option value="Asia/Makassar">Bali / Makassar (WITA / UTC+8)</option>
+              <option value="Asia/Tokyo">Japan (JST / UTC+9)</option>
+              <option value="Asia/Seoul">South Korea (KST / UTC+9)</option>
+              <option value="Asia/Taipei">Taiwan (CST / UTC+8)</option>
+              <option value="Asia/Hong_Kong">Hong Kong (HKT / UTC+8)</option>
+              <option value="Asia/Singapore">Singapore (SGT / UTC+8)</option>
+              <option value="America/New_York">US East (EST/EDT)</option>
+              <option value="America/Los_Angeles">US West (PST/PDT)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-slate-400 mb-1">Local Start (YYYY-MM-DD HH:MM)</label>
+            <input id="ev-start" required placeholder="2027-01-15 10:00" class="w-full bg-slate-800 border border-slate-700 rounded px-3 py-2 text-slate-100 font-mono" />
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">Local End (YYYY-MM-DD HH:MM)</label>
+            <input id="ev-end" required placeholder="2027-01-18 20:00" class="w-full bg-slate-800 border border-slate-700 rounded px-3 py-2 text-slate-100 font-mono" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Description</label>
+          <input id="ev-desc" placeholder="Spawns, raids, stamp rally bonuses..." class="w-full bg-slate-800 border border-slate-700 rounded px-3 py-2 text-slate-100" />
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Locations (one per line: <code>Place Name | lat, long</code>)</label>
+          <textarea id="ev-locs" rows="3" placeholder="Gelora Bung Karno | -6.2186, 106.8025&#10;Monas Plaza | -6.1754, 106.8272" class="w-full bg-slate-800 border border-slate-700 rounded px-3 py-2 text-slate-100 font-mono"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2 rounded-lg transition">
+          Generate JSON &amp; Preview Live
+        </button>
+      </form>
+
+      <div id="json-output-box" class="hidden space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-slate-400">Paste inside <code class="text-emerald-400">data/manual_events.json</code>:</span>
+          <button id="copy-json-btn" class="bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 px-2.5 py-1 rounded text-xs">
+            Copy JSON
+          </button>
+        </div>
+        <pre id="json-output" class="bg-slate-950 border border-slate-800 rounded p-2.5 text-[11px] font-mono text-emerald-200 overflow-x-auto max-h-40"></pre>
+      </div>
+    </div>
+  </div>
 
   <footer class="border-t border-slate-800 py-4 px-4 text-center text-xs text-slate-500">
     Event data aggregated from manual community submissions,

@@ -38,7 +38,7 @@ MONTHS = {
 def fetch_text(url):
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "PoGOEventTracker/4.0 (GitHubPages; contact: https://github.com)"},
+        headers={"User-Agent": "PoGOEventTracker/4.1 (GitHubPages; contact: https://github.com)"},
     )
     with urllib.request.urlopen(req, timeout=20) as resp:
         return resp.read().decode("utf-8", errors="ignore")
@@ -56,8 +56,11 @@ def geocode_venue(venue_name, region_hint=""):
     return None
 
 def extract_real_dates(text, slug):
+    if re.search(r"202[0-6]", slug) and not re.search(r"202[7-8]", slug):
+        expired = datetime(2026, 1, 1, tzinfo=timezone.utc)
+        return expired, expired
+
     found_dates = []
-    # Match English dates like "January 23, 2027" or "Dec 18, 2026"
     for m in re.finditer(r"\b([A-Za-z]{3,9})\s+(\d{1,2}),?\s+(202[6-8])\b", text):
         mon = MONTHS.get(m.group(1).lower())
         if mon:
@@ -65,7 +68,6 @@ def extract_real_dates(text, slug):
                 found_dates.append(datetime(int(m.group(3)), mon, int(m.group(2)), 23, 59, tzinfo=timezone.utc))
             except ValueError:
                 pass
-    # Match ISO/Asian dates like "2027-01-23" or "2027年1月23日" or "2027년 1월 23일"
     for m in re.finditer(r"(202[6-8])[-/年년.\s]+(\d{1,2})[-/月월.\s]+(\d{1,2})", text):
         try:
             found_dates.append(datetime(int(m.group(1)), int(m.group(2)), int(m.group(3)), 23, 59, tzinfo=timezone.utc))
@@ -74,14 +76,7 @@ def extract_real_dates(text, slug):
 
     if found_dates:
         found_dates.sort()
-        start_dt = found_dates[0].replace(hour=0, minute=0)
-        end_dt = found_dates[-1]
-        return start_dt, end_dt
-
-    # If slug clearly states an older year (e.g., 2025 or 2026) and no 2027 date exists, mark expired
-    if re.search(r"202[0-5]", slug):
-        expired = datetime(2025, 1, 1, tzinfo=timezone.utc)
-        return expired, expired
+        return found_dates[0].replace(hour=0, minute=0), found_dates[-1]
     return None, None
 
 def normalize_iso(ts):
@@ -149,13 +144,12 @@ def parse_pogo_official_news():
                 except Exception:
                     continue
 
-                # Skip global announcements translated into JA/KO/ID unless they mention local/venue keywords
                 if not LOCAL_KEYWORDS.search(f"{slug} {clean_text[:2500]}"):
                     continue
 
                 start_dt, end_dt = extract_real_dates(clean_text, slug)
                 if end_dt and end_dt < now_utc:
-                    continue  # Skip already-ended 2026 events
+                    continue
 
                 if not start_dt:
                     start_dt = now_utc
@@ -164,7 +158,8 @@ def parse_pogo_official_news():
                 locations = []
                 venues = list(dict.fromkeys(VENUE_RE.findall(clean_text)))[:2]
                 for v in venues:
-                    coords = geocode_venue(v, "" if region_name == "Global" else region_name)
+                    hint = title_guess if region_name == "Global" else f"{title_guess} {region_name}"
+                    coords = geocode_venue(v, hint)
                     if coords:
                         locations.append({"name": v, "coords": coords})
 
@@ -207,4 +202,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

@@ -7,6 +7,18 @@ const eventsGrid = document.getElementById("events-grid");
 const eventCount = document.getElementById("event-count");
 const clockDisplay = document.getElementById("clock-display");
 
+const TZ_OFFSETS = {
+  "Asia/Jakarta": "+07:00",
+  "Asia/Makassar": "+08:00",
+  "Asia/Hong_Kong": "+08:00",
+  "Asia/Taipei": "+08:00",
+  "Asia/Singapore": "+08:00",
+  "Asia/Tokyo": "+09:00",
+  "Asia/Seoul": "+09:00",
+  "America/New_York": "-05:00",
+  "America/Los_Angeles": "-08:00",
+};
+
 function formatInTimezone(isoString, timeZone) {
   const date = new Date(isoString);
   if (isNaN(date.getTime())) return isoString;
@@ -177,27 +189,60 @@ function updateClock() {
   clockDisplay.textContent = `Selected Time: ${nowStr}`;
 }
 
-async function init() {
-  try {
-    const res = await fetch(`data/events.json?t=${Date.now()}`);
-    allEvents = await res.json();
-  } catch (err) {
-    eventCount.textContent = "Failed to load data/events.json";
-    console.error(err);
-  }
-  renderEvents();
-  updateClock();
-  setInterval(() => {
-    renderEvents();
-    updateClock();
-  }, 30000);
-}
+// Modal & JSON Generator Logic
+const modal = document.getElementById("event-modal");
+const openBtns = [document.getElementById("open-modal-btn"), document.getElementById("open-modal-btn-desktop")];
+const closeBtn = document.getElementById("close-modal-btn");
+const form = document.getElementById("json-gen-form");
+const outputBox = document.getElementById("json-output-box");
+const outputPre = document.getElementById("json-output");
+const copyJsonBtn = document.getElementById("copy-json-btn");
 
-tzSelect.addEventListener("change", () => {
+openBtns.forEach((b) => b && b.addEventListener("click", () => modal.classList.remove("hidden")));
+closeBtn.addEventListener("click", () => modal.classList.add("hidden"));
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const title = document.getElementById("ev-title").value.trim();
+  const region = document.getElementById("ev-region").value.trim();
+  const tz = document.getElementById("ev-tz").value;
+  const startRaw = document.getElementById("ev-start").value.trim().replace(" ", "T");
+  const endRaw = document.getElementById("ev-end").value.trim().replace(" ", "T");
+  const desc = document.getElementById("ev-desc").value.trim();
+  const locsRaw = document.getElementById("ev-locs").value.trim();
+
+  const offset = TZ_OFFSETS[tz] || "+00:00";
+  const startUtc = new Date(`${startRaw}:00${offset}`).toISOString().replace(".000Z", "Z");
+  const endUtc = new Date(`${endRaw}:00${offset}`).toISOString().replace(".000Z", "Z");
+
+  const locations = locsRaw
+    ? locsRaw.split("\n").map((line) => {
+        const [name, coords] = line.split("|").map((s) => s.trim());
+        return { name: name || "Event Spot", coords: coords || "" };
+      })
+    : [];
+
+  const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 28);
+  const newObj = {
+    id: `manual-${slug}-${Date.now().toString().slice(-4)}`,
+    title,
+    category: "Local / Community Event",
+    region,
+    description: desc || "Community-spotted local Pokémon GO event.",
+    start_utc: startUtc,
+    end_utc: endUtc,
+    local_timezone: tz,
+    source: "Threads / Manual",
+    locations,
+  };
+
+  outputPre.textContent = JSON.stringify(newObj, null, 2);
+  outputBox.classList.remove("hidden");
+
+  allEvents.unshift(newObj);
   renderEvents();
-  updateClock();
 });
-filterSelect.addEventListener("change", renderEvents);
-searchInput.addEventListener("input", renderEvents);
 
-init();
+copyJsonBtn.addEventListener("click", () => {
+  navigator.clipboard.writeText(outputPre.textContent).then(() => {
+    copyJsonBtn.textContent = "Copied!";

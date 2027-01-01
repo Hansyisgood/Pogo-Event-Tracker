@@ -7,8 +7,8 @@ from datetime import datetime, timezone
 MANUAL_PATH = "data/manual_events.json"
 OUTPUT_PATH = "data/events.json"
 
-SCRAPED_DUCK_URL = "https://raw." + "https://githubusercontent.com"
-SILPH_ROAD_JSON = "https://www." + "https://reddit.com"
+SCRAPED_DUCK_URL = "/".join(["https:/", "https://githubusercontent.com", "bigfoott", "ScrapedDuck", "data", "events.min.json"])
+SILPH_ROAD_JSON = "/".join(["https:/", "https://reddit.com", "r", "TheSilphRoad", "new.json?limit=50"])
 
 
 LOCAL_KEYWORDS = re.compile(

@@ -1,6 +1,6 @@
-let allEvents = new Array();
+let allEvents = new Array(), activeCat = "all";
 const $ = (id) => document.getElementById(id);
-const tzSelect = $("tz-select"), catSelect = $("cat-select"), statusSelect = $("status-select"), hideLong = $("hide-long"), searchInput = $("search-input");
+const tzSelect = $("tz-select"), statusSelect = $("status-select"), hideLong = $("hide-long"), searchInput = $("search-input");
 
 const TZ_OFFSETS = {
   "Asia/Jakarta": "+07:00", "Asia/Makassar": "+08:00", "Asia/Hong_Kong": "+08:00",
@@ -9,10 +9,27 @@ const TZ_OFFSETS = {
   "America/Los_Angeles": "-08:00", "Europe/London": "+00:00", "UTC": "+00:00"
 };
 
-const COORD_RE = /^-?\d{1,2}\.\d+\s*,\s*-?\d{1,3}\.\d+$/;
-function hasRealCoords(ev) {
-  return (ev.locations || new Array()).some((l) => COORD_RE.test((l.coords || "").trim()));
+const SPRITE_DEX = {
+  pikachu: 25, squirtle: 7, charmander: 4, bulbasaur: 1, eevee: 133, snorlax: 143,
+  mewtwo: 150, lugia: 249, treecko: 252, torchic: 255, mudkip: 258, shroomish: 285,
+  plusle: 311, minun: 312, rayquaza: 384, dialga: 483, palkia: 484, froslass: 478,
+  roggenrola: 524, tornadus: 641, thundurus: 642, landorus: 645, falinks: 870,
+  inteleon: 818, charcadet: 935, machop: 66, slowpoke: 79, meltan: 808
+};
+
+const SPRITE_BASE = atob("aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL1Bva2VBUEkvc3ByaXRlcy9tYXN0ZXIvc3ByaXRlcy9wb2tlbW9uLw==");
+const ITEM_BASE = atob("aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL1Bva2VBUEkvc3ByaXRlcy9tYXN0ZXIvc3ByaXRlcy9pdGVtcy9wb2tlLWJhbGwucG5n");
+
+function getSpriteUrl(title) {
+  const low = title.toLowerCase();
+  for (const [name, id] of Object.entries(SPRITE_DEX)) {
+    if (low.includes(name)) return SPRITE_BASE + id + ".png";
+  }
+  return ITEM_BASE;
 }
+
+const COORD_RE = /^-?\d{1,2}\.\d+\s*,\s*-?\d{1,3}\.\d+$/;
+function hasRealCoords(ev) { return (ev.locations || new Array()).some((l) => COORD_RE.test((l.coords || "").trim())); }
 
 function copyText(text, btn, label) {
   const ta = Object.assign(document.createElement("textarea"), { value: text, style: "position:fixed;opacity:0" });
@@ -22,7 +39,7 @@ function copyText(text, btn, label) {
 }
 function copyCoords(c, btn) { copyText(c, btn, "Copy Coords"); }
 
-function prefillModalForEvent(evId) {
+function prefillModal(evId) {
   const ev = allEvents.find((x) => x.id === evId);
   if (!ev) return;
   $("ev-title").value = ev.title.replace(/^\[.*?\]\s*/, "");
@@ -32,7 +49,6 @@ function prefillModalForEvent(evId) {
   $("ev-end").value = ev.end_utc.replace("T", " ").slice(0, 16);
   $("ev-locs").value = "";
   $("event-modal").classList.remove("hidden");
-  $("ev-locs").focus();
 }
 
 function parseEventDate(iso, eventTz) {
@@ -78,14 +94,14 @@ function matchesCategory(ev, cat) {
 }
 
 function renderEvents() {
-  const tz = tzSelect.value, cat = catSelect.value, stFilter = statusSelect.value, q = searchInput.value.trim().toLowerCase();
+  const tz = tzSelect.value, stFilter = statusSelect.value, q = searchInput.value.trim().toLowerCase();
   const list = allEvents
     .map((ev) => ({ ev, st: getStatus(ev.start_utc, ev.end_utc, ev.local_timezone) }))
     .filter(({ ev, st }) => {
       if (st.state === "ended") return false;
       if (hideLong.checked && st.durDays > 14 && !hasRealCoords(ev)) return false;
       if (stFilter !== "all" && st.state !== stFilter) return false;
-      if (!matchesCategory(ev, cat)) return false;
+      if (!matchesCategory(ev, activeCat)) return false;
       if (q) {
         const locs = (ev.locations || new Array()).map((l) => l.name + " " + l.coords).join(" ");
         if (!(ev.title + " " + ev.region + " " + ev.category + " " + ev.description + " " + locs).toLowerCase().includes(q)) return false;
@@ -100,24 +116,26 @@ function renderEvents() {
       return a.st.sortKey - b.st.sortKey;
     });
 
-  $("event-count").textContent = "Showing " + list.length + " events (sorted by Real Coords & Soonest)";
+  $("event-count").textContent = "Showing " + list.length + " events";
   if (!list.length) {
-    $("events-grid").innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:2rem;color:#94a3b8;background:#0f172a;border-radius:0.75rem;border:1px solid #1e293b;">No matching events. Try unchecking "Hide 14d+ Seasons" or switching filters.</div>';
+    $("events-grid").innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:2rem;color:#94a3b8;background:#0f172a;border-radius:0.75rem;border:1px solid #1e293b;">No matching events found.</div>';
     return;
   }
 
   $("events-grid").innerHTML = list.map(({ ev, st }) => {
     const validLocs = (ev.locations || new Array()).filter((l) => COORD_RE.test((l.coords || "").trim()));
     const isPinned = validLocs.length > 0;
+    const sprite = getSpriteUrl(ev.title);
     const locsHtml = isPinned
       ? '<div class="coords-box"><div class="coords-title">Coordinates (' + validLocs.length + ')</div>' +
         validLocs.map((l) => '<div class="coord-row"><div class="coord-info"><strong>' + l.name + '</strong> <span class="mono" style="color:#94a3b8">' + l.coords + '</span></div><button onclick="copyCoords(\'' + l.coords + '\', this)">Copy Coords</button></div>').join("") + '</div>'
-      : '<div style="margin-top:0.4rem;"><button onclick="prefillModalForEvent(\'' + ev.id + '\')" style="font-size:0.7rem;padding:0.25rem 0.5rem;">+ Add Coords</button></div>';
+      : '<div style="margin-top:0.4rem;"><button onclick="prefillModal(\'' + ev.id + '\')" style="font-size:0.7rem;padding:0.25rem 0.5rem;">+ Add Coords</button></div>';
     const linkHtml = ev.link ? '<a href="' + ev.link + '" target="_blank" rel="noopener">Details &rarr;</a>' : "";
 
     return '<article class="' + (isPinned ? "has-coords" : "") + '"><div>' +
       '<div class="card-top"><span class="badge ' + st.cls + '">' + st.label + '</span><span class="meta">' + (ev.region || "Global") + ' &bull; ' + (ev.source || "Community") + '</span></div>' +
-      '<h2>' + ev.title + '</h2><div class="desc">' + (ev.description || "") + '</div>' +
+      '<div class="title-row"><img class="poke-sprite" src="' + sprite + '" alt="" loading="lazy" /><h2>' + ev.title + '</h2></div>' +
+      '<div class="desc">' + (ev.description || "") + '</div>' +
       '<div class="time-grid"><div class="time-box"><div class="t-lbl">Venue (' + ev.local_timezone + ')</div><div class="mono">' + formatTz(ev.start_utc, ev.local_timezone || "UTC", ev.local_timezone) + '</div><div class="mono" style="color:#94a3b8">to ' + formatTz(ev.end_utc, ev.local_timezone || "UTC", ev.local_timezone) + '</div></div>' +
       '<div class="time-box user-tz"><div class="t-lbl">Your Selected Time</div><div class="mono">' + formatTz(ev.start_utc, tz, ev.local_timezone) + '</div><div class="mono" style="color:#6ee7b7">to ' + formatTz(ev.end_utc, tz, ev.local_timezone) + '</div></div></div>' +
       locsHtml + '</div><div class="card-foot"><span>' + (ev.category || "Event") + '</span>' + linkHtml + '</div></article>';
@@ -127,6 +145,15 @@ function renderEvents() {
 function updateClock() {
   $("clock-display").textContent = "Selected: " + new Intl.DateTimeFormat("en-GB", { timeZone: tzSelect.value, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false, timeZoneName: "short" }).format(new Date());
 }
+
+document.querySelectorAll(".pill").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".pill").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeCat = btn.dataset.cat;
+    renderEvents();
+  });
+});
 
 $("open-modal-btn").addEventListener("click", () => $("event-modal").classList.remove("hidden"));
 $("close-modal-btn").addEventListener("click", () => $("event-modal").classList.add("hidden"));
@@ -157,6 +184,7 @@ async function init() {
   setInterval(() => { renderEvents(); updateClock(); }, 30000);
 }
 
-[tzSelect, catSelect, statusSelect, hideLong].forEach((el) => el.addEventListener("change", () => { renderEvents(); updateClock(); }));
+[tzSelect, statusSelect, hideLong].forEach((el) => el.addEventListener("change", () => { renderEvents(); updateClock(); }));
 searchInput.addEventListener("input", renderEvents);
 init();
+

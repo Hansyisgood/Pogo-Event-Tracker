@@ -54,6 +54,456 @@
     ]
   },
   {
+    "id": "pogo-gl-event-manila-30th-anniversary-2027",
+    "title": "[Global News] Event Manila 30Th Anniversary 2027",
+    "category": "Official Local / Live Event",
+    "region": "Global",
+    "description": "Official Pokémon GO Live (Global) news post. Click Details to check exact venue dates/coords.",
+    "start_utc": "2027-01-01T15:49:07Z",
+    "end_utc": "2027-01-15T15:49:07Z",
+    "local_timezone": "UTC",
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/news/event-manila-30th-anniversary-2027",
+    "locations": [
+      {
+        "name": "Global Official Post",
+        "coords": "Check Details Link"
+      }
+    ]
+  },
+  {
+    "id": "pogo-gl-pikachus-indonesia-journey-2026",
+    "title": "[Global News] Pikachus Indonesia Journey 2026",
+    "category": "Official Local / Live Event",
+    "region": "Global",
+    "description": "Official Pokémon GO Live (Global) news post. Click Details to check exact venue dates/coords.",
+    "start_utc": "2027-01-01T15:49:07Z",
+    "end_utc": "2027-01-15T15:49:07Z",
+    "local_timezone": "UTC",
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/news/pikachus-indonesia-journey-2026",
+    "locations": [
+      {
+        "name": "Global Official Post",
+        "coords": "Check Details Link"
+      }
+    ]
+  },
+  {
+    "id": "pogo-gl-2026_ana_blue",
+    "title": "[Global News] 2026_Ana_Blue",
+    "category": "Official Local / Live Event",
+    "region": "Global",
+    "description": "Official Pokémon GO Live (Global) news post. Click Details to check exact venue dates/coords.",
+    "start_utc": "2027-01-01T15:49:07Z",
+    "end_utc": "2027-01-15T15:49:07Z",
+    "local_timezone": "UTC",
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/news/2026_ana_blue",
+    "locations": [
+      {
+        "name": "Global Official Post",
+        "coords": "Check Details Link"
+      }
+    ]
+  },
+  {
+    "id": "pogo-ja-type-null-and-silvally",
+    "title": "[Japan News] Type Null And Silvally",
+    "category": "Official Regional News",
+    "region": "Japan",
+    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
+    "start_utc": "2027-01-01T15:49:07Z",
+    "end_utc": "2027-01-15T15:49:07Z",
+    "local_timezone": "Asia/Tokyo",
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/ja/news/type-null-and-silvally",
+    "locations": [
+      {
+        "name": "Japan Official Post",
+        "coords": "Check Details Link"
+      }
+    ]
+  },
+  {
+    "id": "pogo-ja-gone-fishing-2027",
+    "title": "[Japan News] Gone Fishing 2027",
+    "category": "Official Regional News",
+    "region": "Japan",
+    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
+    "start_utc": "2027-01-01T15:49:07Z",
+    "end_utc": "2027-01-15T15:49:07Z",
+    "local_timezone": "Asia/Tokyo",
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/ja/news/gone-fishing-2027",
+    "locations": [
+      {
+        "name": "Japan Official Post",
+        "coords": "Check Details Link"
+      }
+    ]
+  },
+  {
+    "id": "pogo-ja-gmax-inteleon-returns",
+    "title": "[Japan News] Gmax Inteleon Returns",
+    "category": "Official Regional News",
+    "region": "Japan",
+    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
+    "start_utc": "2027-01-01T15:49:07Z",
+    "end_utc": "2027-01-15T15:49:07Z",
+    "local_timezone": "Asia/Tokyo",
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/ja/news/gmax-inteleon-returns",
+    "locations": [
+      {
+        "name": "Japan Official Post",
+        "coords": "Check Details Link"
+      }
+    ]
+  },
+  {
+    "id": "pogo-ja-froslass-super-mega-raid-day-2027",
+    "title": "[Japan News] Froslass Super Mega Raid Day 2027",
+    "category": "Official Regional News",
+    "region": "Japan",
+    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
+    "start_utc": "2027-01-01T15:49:07Z",
+    "end_utc": "2027-01-15T15:49:07Z",
+    "local_timezone": "Asia/Tokyo",
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/ja/news/froslass-super-mega-raid-day-2027",
+    "locations": [
+      {
+        "name": "Japan Official Post",
+        "coords": "Check Details Link"
+      }
+    ]
+  },
+  {
+    "id": "pogo-ja-winter-marathon-warming-up-2027",
+    "title": "[Japan News] Winter Marathon Warming Up 2027",
+    "category": "Official Regional News",
+    "region": "Japan",
+    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
+    "start_utc": "2027-01-01T15:49:07Z",
+    "end_utc": "2027-01-15T15:49:07Z",
+    "local_timezone": "Asia/Tokyo",
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/ja/news/winter-marathon-warming-up-2027",
+    "locations": [
+      {
+        "name": "Japan Official Post",
+        "coords": "Check Details Link"
+      }
+    ]
+  },
+  {
+    "id": "pogo-ja-communityday-january-2027-charcadet",
+    "title": "[Japan News] Communityday January 2027 Charcadet",
+    "category": "Official Regional News",
+    "region": "Japan",
+    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
+    "start_utc": "2027-01-01T15:49:07Z",
+    "end_utc": "2027-01-15T15:49:07Z",
+    "local_timezone": "Asia/Tokyo",
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/ja/news/communityday-january-2027-charcadet",
+    "locations": [
+      {
+        "name": "Japan Official Post",
+        "coords": "Check Details Link"
+      }
+    ]
+  },
+  {
+    "id": "pogo-ja-monthly-content-update-jan2027",
+    "title": "[Japan News] Monthly Content Update Jan2027",
+    "category": "Official Regional News",
+    "region": "Japan",
+    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
+    "start_utc": "2027-01-01T15:49:07Z",
+    "end_utc": "2027-01-15T15:49:07Z",
+    "local_timezone": "Asia/Tokyo",
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/ja/news/monthly-content-update-jan2027",
+    "locations": [
+      {
+        "name": "Japan Official Post",
+        "coords": "Check Details Link"
+      }
+    ]
+  },
+  {
+    "id": "pogo-ja-communitydayclassic-treecko-jan-2027",
+    "title": "[Japan News] Communitydayclassic Treecko Jan 2027",
+    "category": "Official Regional News",
+    "region": "Japan",
+    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
+    "start_utc": "2027-01-01T15:49:07Z",
+    "end_utc": "2027-01-15T15:49:07Z",
+    "local_timezone": "Asia/Tokyo",
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/ja/news/communitydayclassic-treecko-jan-2027",
+    "locations": [
+      {
+        "name": "Japan Official Post",
+        "coords": "Check Details Link"
+      }
+    ]
+  },
+  {
+    "id": "pogo-ja-new-years-2027",
+    "title": "[Japan News] New Years 2027",
+    "category": "Official Regional News",
+    "region": "Japan",
+    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
+    "start_utc": "2027-01-01T15:49:07Z",
+    "end_utc": "2027-01-15T15:49:07Z",
+    "local_timezone": "Asia/Tokyo",
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/ja/news/new-years-2027",
+    "locations": [
+      {
+        "name": "Japan Official Post",
+        "coords": "Check Details Link"
+      }
+    ]
+  },
+  {
+    "id": "pogo-ja-winter-holiday-2026",
+    "title": "[Japan News] Winter Holiday 2026",
+    "category": "Official Regional News",
+    "region": "Japan",
+    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
+    "start_utc": "2027-01-01T15:49:07Z",
+    "end_utc": "2027-01-15T15:49:07Z",
+    "local_timezone": "Asia/Tokyo",
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/ja/news/winter-holiday-2026",
+    "locations": [
+      {
+        "name": "Japan Official Post",
+        "coords": "Check Details Link"
+      }
+    ]
+  },
+  {
+    "id": "pogo-ja-live-events-ticketing-improvements-2",
+    "title": "[Japan News] Live Events Ticketing Improvements 2026",
+    "category": "Official Regional News",
+    "region": "Japan",
+    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
+    "start_utc": "2027-01-01T15:49:07Z",
+    "end_utc": "2027-01-15T15:49:07Z",
+    "local_timezone": "Asia/Tokyo",
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/ja/news/live-events-ticketing-improvements-2026",
+    "locations": [
+      {
+        "name": "Japan Official Post",
+        "coords": "Check Details Link"
+      }
+    ]
+  },
+  {
+    "id": "pogo-ja-clone-special-raid-day-2026",
+    "title": "[Japan News] Clone Special Raid Day 2026",
+    "category": "Official Regional News",
+    "region": "Japan",
+    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
+    "start_utc": "2027-01-01T15:49:07Z",
+    "end_utc": "2027-01-15T15:49:07Z",
+    "local_timezone": "Asia/Tokyo",
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/ja/news/clone-special-raid-day-2026",
+    "locations": [
+      {
+        "name": "Japan Official Post",
+        "coords": "Check Details Link"
+      }
+    ]
+  },
+  {
+    "id": "pogo-ja-gigantamax-inteleon-max-battle-day-2",
+    "title": "[Japan News] Gigantamax Inteleon Max Battle Day 2026",
+    "category": "Official Regional News",
+    "region": "Japan",
+    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
+    "start_utc": "2027-01-01T15:49:07Z",
+    "end_utc": "2027-01-15T15:49:07Z",
+    "local_timezone": "Asia/Tokyo",
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/ja/news/gigantamax-inteleon-max-battle-day-2026",
+    "locations": [
+      {
+        "name": "Japan Official Post",
+        "coords": "Check Details Link"
+      }
+    ]
+  },
+  {
+    "id": "pogo-ja-pokemon-champions-celebration-event-",
+    "title": "[Japan News] Pokemon Champions Celebration Event 2026",
+    "category": "Official Regional News",
+    "region": "Japan",
+    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
+    "start_utc": "2027-01-01T15:49:07Z",
+    "end_utc": "2027-01-15T15:49:07Z",
+    "local_timezone": "Asia/Tokyo",
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/ja/news/pokemon-champions-celebration-event-2026",
+    "locations": [
+      {
+        "name": "Japan Official Post",
+        "coords": "Check Details Link"
+      }
+    ]
+  },
+  {
+    "id": "pogo-ja-tropical-paradise-2026",
+    "title": "[Japan News] Tropical Paradise 2026",
+    "category": "Official Regional News",
+    "region": "Japan",
+    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
+    "start_utc": "2027-01-01T15:49:07Z",
+    "end_utc": "2027-01-15T15:49:07Z",
+    "local_timezone": "Asia/Tokyo",
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/ja/news/tropical-paradise-2026",
+    "locations": [
+      {
+        "name": "Japan Official Post",
+        "coords": "Check Details Link"
+      }
+    ]
+  },
+  {
+    "id": "pogo-ja-choose-your-path-daydream-destinatio",
+    "title": "[Japan News] Choose Your Path Daydream Destinations 2026",
+    "category": "Official Regional News",
+    "region": "Japan",
+    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
+    "start_utc": "2027-01-01T15:49:07Z",
+    "end_utc": "2027-01-15T15:49:07Z",
+    "local_timezone": "Asia/Tokyo",
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/ja/news/choose-your-path-daydream-destinations-2026",
+    "locations": [
+      {
+        "name": "Japan Official Post",
+        "coords": "Check Details Link"
+      }
+    ]
+  },
+  {
+    "id": "pogo-ja-go-pass-december-2026",
+    "title": "[Japan News] Go Pass December 2026",
+    "category": "Official Regional News",
+    "region": "Japan",
+    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
+    "start_utc": "2027-01-01T15:49:07Z",
+    "end_utc": "2027-01-15T15:49:07Z",
+    "local_timezone": "Asia/Tokyo",
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/ja/news/go-pass-december-2026",
+    "locations": [
+      {
+        "name": "Japan Official Post",
+        "coords": "Check Details Link"
+      }
+    ]
+  },
+  {
+    "id": "pogo-ja-monthly-content-update-dec2026",
+    "title": "[Japan News] Monthly Content Update Dec2026",
+    "category": "Official Regional News",
+    "region": "Japan",
+    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
+    "start_utc": "2027-01-01T15:49:07Z",
+    "end_utc": "2027-01-15T15:49:07Z",
+    "local_timezone": "Asia/Tokyo",
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/ja/news/monthly-content-update-dec2026",
+    "locations": [
+      {
+        "name": "Japan Official Post",
+        "coords": "Check Details Link"
+      }
+    ]
+  },
+  {
+    "id": "pogo-ja-go-battle-league-daydream-destinatio",
+    "title": "[Japan News] Go Battle League Daydream Destinations",
+    "category": "Official Regional News",
+    "region": "Japan",
+    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
+    "start_utc": "2027-01-01T15:49:07Z",
+    "end_utc": "2027-01-15T15:49:07Z",
+    "local_timezone": "Asia/Tokyo",
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/ja/news/go-battle-league-daydream-destinations",
+    "locations": [
+      {
+        "name": "Japan Official Post",
+        "coords": "Check Details Link"
+      }
+    ]
+  },
+  {
+    "id": "pogo-ja-community-day-december-2026",
+    "title": "[Japan News] Community Day December 2026",
+    "category": "Official Regional News",
+    "region": "Japan",
+    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
+    "start_utc": "2027-01-01T15:49:07Z",
+    "end_utc": "2027-01-15T15:49:07Z",
+    "local_timezone": "Asia/Tokyo",
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/ja/news/community-day-december-2026",
+    "locations": [
+      {
+        "name": "Japan Official Post",
+        "coords": "Check Details Link"
+      }
+    ]
+  },
+  {
+    "id": "pogo-ja-2026_ana_blue",
+    "title": "[Japan News] 2026_Ana_Blue",
+    "category": "Official Regional News",
+    "region": "Japan",
+    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
+    "start_utc": "2027-01-01T15:49:07Z",
+    "end_utc": "2027-01-15T15:49:07Z",
+    "local_timezone": "Asia/Tokyo",
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/ja/news/2026_ana_blue",
+    "locations": [
+      {
+        "name": "Japan Official Post",
+        "coords": "Check Details Link"
+      }
+    ]
+  },
+  {
+    "id": "pogo-ja-duolingo-2026",
+    "title": "[Japan News] Duolingo 2026",
+    "category": "Official Regional News",
+    "region": "Japan",
+    "description": "Official Pokémon GO Live (Japan) news post. Click Details to check exact venue dates/coords.",
+    "start_utc": "2027-01-01T15:49:07Z",
+    "end_utc": "2027-01-15T15:49:07Z",
+    "local_timezone": "Asia/Tokyo",
+    "source": "PokemonGOLive.com",
+    "link": "https://pokemongolive.com/ja/news/duolingo-2026",
+    "locations": [
+      {
+        "name": "Japan Official Post",
+        "coords": "Check Details Link"
+      }
+    ]
+  },
+  {
     "id": "ld-pokemonspotlighthour2026-12-31",
     "title": "Plusle and Minun Spotlight Hour",
     "category": "Pokemon Spotlight Hour",

@@ -7,8 +7,9 @@ from datetime import datetime, timezone
 MANUAL_PATH = "data/manual_events.json"
 OUTPUT_PATH = "data/events.json"
 
-SCRAPED_DUCK_URL = "https://githubusercontent.com"
-SILPH_ROAD_JSON = "https://reddit.com"
+SCRAPED_DUCK_URL = "https://githubusercontent.com" + "/bigfoott/ScrapedDuck/data/events.min.json"
+SILPH_ROAD_JSON = "https://reddit.com" + "/r/TheSilphRoad/new.json?limit=40"
+
 
 LOCAL_KEYWORDS = re.compile(
     r"(indonesia|batik|korea|seoul|japan|airport|ana|stamp rally|taiwan|singapore|local|exclusive|plaza|museum|coordinates)",

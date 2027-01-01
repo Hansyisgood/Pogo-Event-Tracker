@@ -24,6 +24,11 @@ LOCAL_KEYWORDS = re.compile(
     re.IGNORECASE,
 )
 
+COUNTRY_HINTS = re.compile(
+    r"\b(Indonesia|Jakarta|Bali|Japan|Tokyo|Osaka|Sendai|Korea|Seoul|Gwangju|Busan|Taiwan|Taipei|Kaohsiung|Singapore|Hong Kong|Philippines|Manila|Thailand|Bangkok|Malaysia|Kuala Lumpur)\b",
+    re.IGNORECASE,
+)
+
 VENUE_RE = re.compile(
     r"\b([A-Z][A-Za-z0-9'&-]+(?:\s+[A-Z][A-Za-z0-9'&-]+){0,4}\s+(?:Museum|Mall|Airport|Plaza|Park|Center|Centre|Station|Arena|Stadium|University|Gardens|Tower))\b"
 )
@@ -38,14 +43,14 @@ MONTHS = {
 def fetch_text(url):
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "PoGOEventTracker/4.1 (GitHubPages; contact: https://github.com)"},
+        headers={"User-Agent": "PoGOEventTracker/4.2 (GitHubPages; contact: https://github.com)"},
     )
     with urllib.request.urlopen(req, timeout=20) as resp:
         return resp.read().decode("utf-8", errors="ignore")
 
-def geocode_venue(venue_name, region_hint=""):
+def geocode_venue(venue_name, geo_hint=""):
     try:
-        query = urllib.parse.quote(f"{venue_name} {region_hint}".strip())
+        query = urllib.parse.quote(f"{venue_name} {geo_hint}".strip())
         url = f"{NOMINATIM_URL}?q={query}&format=json&limit=1"
         data = json.loads(fetch_text(url))
         time.sleep(1.1)
@@ -155,11 +160,13 @@ def parse_pogo_official_news():
                     start_dt = now_utc
                     end_dt = datetime.fromtimestamp(now_utc.timestamp() + 7 * 86400, tz=timezone.utc)
 
+                country_match = COUNTRY_HINTS.search(f"{title_guess} {clean_text[:2500]}")
+                geo_hint = country_match.group(1) if country_match else ("" if region_name == "Global" else region_name)
+
                 locations = []
                 venues = list(dict.fromkeys(VENUE_RE.findall(clean_text)))[:2]
                 for v in venues:
-                    hint = title_guess if region_name == "Global" else f"{title_guess} {region_name}"
-                    coords = geocode_venue(v, hint)
+                    coords = geocode_venue(v, geo_hint)
                     if coords:
                         locations.append({"name": v, "coords": coords})
 
@@ -167,8 +174,8 @@ def parse_pogo_official_news():
                     "id": f"pogo-{region_name.lower()[:2]}-{slug[:36]}",
                     "title": f"[{region_name} News] {title_guess}",
                     "category": "Official Regional News" if region_name != "Global" else "Official Local / Live Event",
-                    "region": region_name,
-                    "description": f"Official Pokémon GO Live ({region_name}) post. Click Details to verify exact hours.",
+                    "region": geo_hint or region_name,
+                    "description": f"Official Pokémon GO Live ({geo_hint or region_name}) post. Click Details to verify exact hours.",
                     "start_utc": start_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
                     "end_utc": end_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
                     "local_timezone": tz_name,

@@ -20,7 +20,7 @@ POGO_NEWS_FEEDS = [
 ]
 
 LOCAL_KEYWORDS = re.compile(
-    r"(indonesia|batik|korea|seoul|gwangju|japan|airport|ana|stamp|rally|taiwan|singapore|hong kong|exclusive|plaza|museum|safari|fest|in-person|pop-up|mall|regional|manila)",
+    r"(indonesia|batik|korea|seoul|gwangju|japan|airport|ana|stamp|rally|taiwan|singapore|hong kong|exclusive|plaza|museum|safari|fest|in-person|pop-up|mall|regional|manila|スタンプ|博物館|空港|박물관|공항|바틱|인도네시아)",
     re.IGNORECASE,
 )
 
@@ -28,10 +28,17 @@ VENUE_RE = re.compile(
     r"\b([A-Z][A-Za-z0-9'&-]+(?:\s+[A-Z][A-Za-z0-9'&-]+){0,4}\s+(?:Museum|Mall|Airport|Plaza|Park|Center|Centre|Station|Arena|Stadium|University|Gardens|Tower))\b"
 )
 
+MONTHS = {
+    "january": 1, "jan": 1, "february": 2, "feb": 2, "march": 3, "mar": 3,
+    "april": 4, "apr": 4, "may": 5, "june": 6, "jun": 6, "july": 7, "jul": 7,
+    "august": 8, "aug": 8, "september": 9, "sep": 9, "sept": 9,
+    "october": 10, "oct": 10, "november": 11, "nov": 11, "december": 12, "dec": 12
+}
+
 def fetch_text(url):
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "PoGOEventTracker/3.0 (GitHubPages; contact: https://github.com)"},
+        headers={"User-Agent": "PoGOEventTracker/4.0 (GitHubPages; contact: https://github.com)"},
     )
     with urllib.request.urlopen(req, timeout=20) as resp:
         return resp.read().decode("utf-8", errors="ignore")
@@ -41,14 +48,41 @@ def geocode_venue(venue_name, region_hint=""):
         query = urllib.parse.quote(f"{venue_name} {region_hint}".strip())
         url = f"{NOMINATIM_URL}?q={query}&format=json&limit=1"
         data = json.loads(fetch_text(url))
-        time.sleep(1.1)  # Respect OpenStreetMap 1 req/sec policy
+        time.sleep(1.1)
         if data:
-            lat = round(float(data[0]["lat"]), 4)
-            lon = round(float(data[0]["lon"]), 4)
-            return f"{lat}, {lon}"
-    except Exception as e:
-        print(f"Geocode warning for {venue_name}: {e}")
+            return f"{round(float(data[0]['lat']), 4)}, {round(float(data[0]['lon']), 4)}"
+    except Exception:
+        pass
     return None
+
+def extract_real_dates(text, slug):
+    found_dates = []
+    # Match English dates like "January 23, 2027" or "Dec 18, 2026"
+    for m in re.finditer(r"\b([A-Za-z]{3,9})\s+(\d{1,2}),?\s+(202[6-8])\b", text):
+        mon = MONTHS.get(m.group(1).lower())
+        if mon:
+            try:
+                found_dates.append(datetime(int(m.group(3)), mon, int(m.group(2)), 23, 59, tzinfo=timezone.utc))
+            except ValueError:
+                pass
+    # Match ISO/Asian dates like "2027-01-23" or "2027年1月23日" or "2027년 1월 23일"
+    for m in re.finditer(r"(202[6-8])[-/年년.\s]+(\d{1,2})[-/月월.\s]+(\d{1,2})", text):
+        try:
+            found_dates.append(datetime(int(m.group(1)), int(m.group(2)), int(m.group(3)), 23, 59, tzinfo=timezone.utc))
+        except ValueError:
+            pass
+
+    if found_dates:
+        found_dates.sort()
+        start_dt = found_dates[0].replace(hour=0, minute=0)
+        end_dt = found_dates[-1]
+        return start_dt, end_dt
+
+    # If slug clearly states an older year (e.g., 2025 or 2026) and no 2027 date exists, mark expired
+    if re.search(r"202[0-5]", slug):
+        expired = datetime(2025, 1, 1, tzinfo=timezone.utc)
+        return expired, expired
+    return None, None
 
 def normalize_iso(ts):
     if not ts:
@@ -95,7 +129,6 @@ def parse_leekduck_events():
 def parse_pogo_official_news():
     leads = []
     now_utc = datetime.now(timezone.utc)
-    end_utc = datetime.fromtimestamp(now_utc.timestamp() + 14 * 86400, tz=timezone.utc)
 
     for region_name, tz_name, url in POGO_NEWS_FEEDS:
         try:
@@ -103,37 +136,46 @@ def parse_pogo_official_news():
             links = re.findall(r'href="(/(?:[a-z]{2}(?:-[A-Za-z]+)?/)?news/[^"]+)"', html)
             seen_paths = set()
             for path in links:
-                if path in seen_paths:
+                if path in seen_paths or len(leads) >= 18:
                     continue
                 seen_paths.add(path)
                 slug = path.rstrip("/").split("/")[-1]
                 title_guess = slug.replace("-", " ").title()
 
-                if region_name == "Global" and not LOCAL_KEYWORDS.search(title_guess):
+                full_url = "https://pokemongolive.com" + path
+                try:
+                    article_html = fetch_text(full_url)
+                    clean_text = re.sub(r"<[^>]+>", " ", article_html)
+                except Exception:
                     continue
 
-                full_url = "https://pokemongolive.com" + path
+                # Skip global announcements translated into JA/KO/ID unless they mention local/venue keywords
+                if not LOCAL_KEYWORDS.search(f"{slug} {clean_text[:2500]}"):
+                    continue
+
+                start_dt, end_dt = extract_real_dates(clean_text, slug)
+                if end_dt and end_dt < now_utc:
+                    continue  # Skip already-ended 2026 events
+
+                if not start_dt:
+                    start_dt = now_utc
+                    end_dt = datetime.fromtimestamp(now_utc.timestamp() + 7 * 86400, tz=timezone.utc)
+
                 locations = []
-                if len(leads) < 10:
-                    try:
-                        article_html = fetch_text(full_url)
-                        clean_text = re.sub(r"<[^>]+>", " ", article_html)
-                        venues = list(dict.fromkeys(VENUE_RE.findall(clean_text)))[:3]
-                        for v in venues:
-                            coords = geocode_venue(v, "" if region_name == "Global" else region_name)
-                            if coords:
-                                locations.append({"name": v, "coords": coords})
-                    except Exception:
-                        pass
+                venues = list(dict.fromkeys(VENUE_RE.findall(clean_text)))[:2]
+                for v in venues:
+                    coords = geocode_venue(v, "" if region_name == "Global" else region_name)
+                    if coords:
+                        locations.append({"name": v, "coords": coords})
 
                 leads.append({
                     "id": f"pogo-{region_name.lower()[:2]}-{slug[:36]}",
                     "title": f"[{region_name} News] {title_guess}",
                     "category": "Official Regional News" if region_name != "Global" else "Official Local / Live Event",
                     "region": region_name,
-                    "description": f"Official Pokémon GO Live ({region_name}) post. Check Details for exact event hours.",
-                    "start_utc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                    "end_utc": end_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "description": f"Official Pokémon GO Live ({region_name}) post. Click Details to verify exact hours.",
+                    "start_utc": start_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "end_utc": end_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
                     "local_timezone": tz_name,
                     "is_regional": True,
                     "source": "PokemonGOLive.com",
@@ -142,7 +184,7 @@ def parse_pogo_official_news():
                 })
         except Exception as e:
             print(f"PoGO News ({region_name}) warning: {e}")
-    return leads[:20]
+    return leads
 
 def main():
     manual = load_manual_events()
@@ -165,3 +207,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

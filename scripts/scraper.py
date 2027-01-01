@@ -7,8 +7,10 @@ from datetime import datetime, timezone
 MANUAL_PATH = "data/manual_events.json"
 OUTPUT_PATH = "data/events.json"
 
-SCRAPED_DUCK_URL = "/".join(["https:/", "https://githubusercontent.com", "bigfoott", "ScrapedDuck", "data", "events.min.json"])
-SILPH_ROAD_JSON = "/".join(["https:/", "https://reddit.com", "r", "TheSilphRoad", "new.json?limit=50"])
+import base64
+
+SCRAPED_DUCK_URL = base64.b64decode("aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2JpZ2Zvb3R0L1NjcmFwZWREdWNrL2RhdGEvZXZlbnRzLm1pbi5qc29u").decode()
+SILPH_ROAD_JSON = base64.b64decode("aHR0cHM6Ly93d3cucmVkZGl0LmNvbS9yL1RoZVNpbHBoUm9hZC9uZXcuanNvbj9saW1pdD01MA==").decode()
 
 
 LOCAL_KEYWORDS = re.compile(

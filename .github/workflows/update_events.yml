@@ -1,0 +1,31 @@
+name: Update PoGO Events
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scrape-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run event scraper
+        run: python scripts/scraper.py
+
+      - name: Commit and push updated events.json
+        run: |
+          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data/events.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update events.json" && git push)

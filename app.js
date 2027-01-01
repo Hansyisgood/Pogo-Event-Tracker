@@ -9,7 +9,16 @@ const TZ_OFFSETS = {
   "America/Los_Angeles": "-08:00", "Europe/London": "+00:00", "UTC": "+00:00"
 };
 
-let DEX_MAP = JSON.parse(localStorage.getItem("pogo_dex_map") || "{}");
+const FALLBACK_DEX = {
+  bulbasaur: 1, charmander: 4, squirtle: 7, pikachu: 25, machop: 66, slowpoke: 79,
+  gengar: 94, goldeen: 118, lapras: 131, eevee: 133, snorlax: 143, mewtwo: 150,
+  hoothoot: 163, remoraid: 223, lugia: 249, treecko: 252, torchic: 255, mudkip: 258,
+  wurmple: 265, shroomish: 285, plusle: 311, minun: 312, kyogre: 382, groudon: 383,
+  rayquaza: 384, stunky: 434, lucario: 448, finneon: 456, froslass: 478, dialga: 483,
+  palkia: 484, roggenrola: 524, tornadus: 641, thundurus: 642, landorus: 645,
+  meltan: 808, inteleon: 818, falinks: 870, zacian: 888, charcadet: 935
+};
+let DEX_MAP = Object.assign({}, FALLBACK_DEX, JSON.parse(localStorage.getItem("pogo_dex_map") || "{}"));
 
 const SPRITE_BASE = atob("aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL1Bva2VBUEkvc3ByaXRlcy9tYXN0ZXIvc3ByaXRlcy9wb2tlbW9uLw==");
 const ITEM_BASE = atob("aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL1Bva2VBUEkvc3ByaXRlcy9tYXN0ZXIvc3ByaXRlcy9pdGVtcy9wb2tlLWJhbGwucG5n");
@@ -20,7 +29,7 @@ async function loadFullDex() {
   try {
     const res = await fetch(POKEAPI_LIST);
     const data = await res.json();
-    const map = {};
+    const map = Object.assign({}, FALLBACK_DEX);
     data.results.forEach((p, idx) => { map[p.name.replace(/-/g, " ")] = idx + 1; });
     DEX_MAP = map;
     localStorage.setItem("pogo_dex_map", JSON.stringify(map));
@@ -31,7 +40,7 @@ async function loadFullDex() {
 function getSpriteUrl(title) {
   const words = title.toLowerCase().replace(/[^a-z0-9\s-]/g, " ").split(/\s+/);
   for (let i = 0; i < words.length; i++) {
-    const twoWord = words[i] + " " + (words[i + 1] || "");
+    const twoWord = (words[i] + " " + (words[i + 1] || "")).trim();
     if (DEX_MAP[twoWord]) return SPRITE_BASE + DEX_MAP[twoWord] + ".png";
     if (DEX_MAP[words[i]] && words[i].length > 2) return SPRITE_BASE + DEX_MAP[words[i]] + ".png";
   }

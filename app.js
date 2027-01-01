@@ -9,25 +9,33 @@ const TZ_OFFSETS = {
   "America/Los_Angeles": "-08:00", "Europe/London": "+00:00", "UTC": "+00:00"
 };
 
-const SPRITE_DEX = {
-  pikachu: 25, "new year": 25, squirtle: 7, charmander: 4, bulbasaur: 1,
-  gengar: 94, lapras: 131, eevee: 133, snorlax: 143, mewtwo: 150,
-  hoothoot: 163, lugia: 249, treecko: 252, torchic: 255, mudkip: 258,
-  wurmple: 265, shroomish: 285, plusle: 311, minun: 312, kyogre: 382,
-  groudon: 383, rayquaza: 384, lucario: 448, froslass: 478, dialga: 483,
-  palkia: 484, roggenrola: 524, tornadus: 641, thundurus: 642, landorus: 645,
-  meltan: 808, inteleon: 818, falinks: 870, zacian: 888, charcadet: 935,
-  "great league": 184, "ultra league": 488, "master league": 483, "go battle": 68
-};
+let DEX_MAP = JSON.parse(localStorage.getItem("pogo_dex_map") || "{}");
 
 const SPRITE_BASE = atob("aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL1Bva2VBUEkvc3ByaXRlcy9tYXN0ZXIvc3ByaXRlcy9wb2tlbW9uLw==");
 const ITEM_BASE = atob("aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL1Bva2VBUEkvc3ByaXRlcy9tYXN0ZXIvc3ByaXRlcy9pdGVtcy9wb2tlLWJhbGwucG5n");
+const POKEAPI_LIST = atob("aHR0cHM6Ly9wb2tlYXBpLmNvL2FwaS92Mi9wb2tlbW9uLXNwZWNpZXM/bGltaXQ9MTA1MA==");
+
+async function loadFullDex() {
+  if (Object.keys(DEX_MAP).length > 900) return;
+  try {
+    const res = await fetch(POKEAPI_LIST);
+    const data = await res.json();
+    const map = {};
+    data.results.forEach((p, idx) => { map[p.name.replace(/-/g, " ")] = idx + 1; });
+    DEX_MAP = map;
+    localStorage.setItem("pogo_dex_map", JSON.stringify(map));
+    renderEvents();
+  } catch (e) { console.warn("Dex load fallback", e); }
+}
 
 function getSpriteUrl(title) {
-  const low = title.toLowerCase();
-  for (const [name, id] of Object.entries(SPRITE_DEX)) {
-    if (low.includes(name)) return SPRITE_BASE + id + ".png";
+  const words = title.toLowerCase().replace(/[^a-z0-9\s-]/g, " ").split(/\s+/);
+  for (let i = 0; i < words.length; i++) {
+    const twoWord = words[i] + " " + (words[i + 1] || "");
+    if (DEX_MAP[twoWord]) return SPRITE_BASE + DEX_MAP[twoWord] + ".png";
+    if (DEX_MAP[words[i]] && words[i].length > 2) return SPRITE_BASE + DEX_MAP[words[i]] + ".png";
   }
+  if (title.toLowerCase().includes("new year") || title.toLowerCase().includes("pikachu")) return SPRITE_BASE + "25.png";
   return ITEM_BASE;
 }
 
@@ -188,4 +196,5 @@ async function init() {
 
 [tzSelect, statusSelect, hideLong].forEach((el) => el.addEventListener("change", () => { renderEvents(); updateClock(); }));
 searchInput.addEventListener("input", renderEvents);
+loadFullDex();
 init();

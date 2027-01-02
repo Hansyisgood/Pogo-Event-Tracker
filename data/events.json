@@ -286,34 +286,6 @@
     "locations": []
   },
   {
-    "id": "ld-pokemonspotlighthour2026-12-31",
-    "title": "Plusle and Minun Spotlight Hour",
-    "category": "Pokemon Spotlight Hour",
-    "region": "Global / Local Time",
-    "description": "Pokémon Spotlight Hour",
-    "start_utc": "2026-12-31T18:00:00.000Z",
-    "end_utc": "2026-12-31T19:00:00.000Z",
-    "local_timezone": "LOCAL",
-    "is_regional": false,
-    "source": "LeekDuck / ScrapedDuck",
-    "link": "https://leekduck.com/events/pokemonspotlighthour2026-12-31/",
-    "locations": []
-  },
-  {
-    "id": "ld-duolingo-timed-research-2026",
-    "title": "Pokémon GO and Duolingo Timed Research",
-    "category": "Timed Research",
-    "region": "Global / Local Time",
-    "description": "Timed Research",
-    "start_utc": "2026-11-17T01:00:00.000Z",
-    "end_utc": "2026-12-31T23:59:00.000Z",
-    "local_timezone": "LOCAL",
-    "is_regional": false,
-    "source": "LeekDuck / ScrapedDuck",
-    "link": "https://leekduck.com/events/duolingo-timed-research-2026/",
-    "locations": []
-  },
-  {
     "id": "ld-january-communitydayclassic2027",
     "title": "Treecko Community Day Classic",
     "category": "Community Day",
